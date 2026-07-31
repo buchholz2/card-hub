@@ -11,7 +11,7 @@
 | `scripts/ui/table_felt.gd` | Original CardHub | Proprietary / projeto | Feltro procedural |
 | Tema `cardhub_theme.gd` | Original CardHub | Proprietary / projeto | Cores e StyleBox |
 
-**Nenhum** SVG/PNG de terceiros foi baixado ou embutido nesta etapa.
+**Nenhum** SVG/PNG de terceiros foi baixado ou embutido nesta etapa (exceto CC0 registrado abaixo).
 **Nenhum** trecho de shader/código externo foi incorporado nos efeitos piloto.
 
 ## Assets pesquisados e NÃO incorporados
@@ -20,11 +20,27 @@
 | --- | --- | --- |
 | spanish-playing-cards-svg (gjenkins20) | CC BY-SA 3.0 | Evitar share-alike no binário; usar só como referência |
 | Basquetteur Commons | CC BY-SA | Idem |
+| Spanish deck Fournier.jpg | CC0 (foto) | Política: não usar Fournier |
 | Godot Card FX | CC0 | Interessante para etapa de polish; não baixado ainda |
 | SVGCards | Public domain | Baralho francês; referência de pipeline |
+
+## Cartas Tatú (CC0) — incorporado 2026-07-31
+
+| Item | Detalhe |
+| --- | --- |
+| Arquivo fonte | `assets/cards/sources/tatu_cc0/Cartas_Tatu.png` |
+| Página | https://commons.wikimedia.org/wiki/File:Cartas_Tat%C3%BA.png |
+| Autor upload | GlyphEnjoyer |
+| Licença | CC0 1.0 |
+| LICENSE | `assets/cards/sources/tatu_cc0/LICENSE.txt` |
+| Derivados | `assets/cards/gauderio/tatu_base/`, `tatu_opt/`, `cardhub/` |
+| Versos | Originais CardHub em `assets/cards/gauderio/backs/` |
+
+Ver também `docs/CARD_ASSET_RESEARCH.md`.
 
 ## Política
 
 - Só incorporar com licença comercial clara.
 - Preferir CC0 / public domain / MIT sem copyleft viral, ou arte original.
+- Remover marcas de terceiros nas derivadas CardHub.
 - Registrar qualquer inclusão futura nesta tabela.

@@ -7,12 +7,14 @@ signal card_pressed(card_view: CardView)
 
 @onready var _panel: Panel = $Panel
 @onready var _face_root: Control = $Panel/FaceRoot
+@onready var _face_tex: TextureRect = $Panel/FaceRoot/FaceTexture
 @onready var _rank_tl: Label = $Panel/FaceRoot/RankTL
 @onready var _suit_tl: Control = $Panel/FaceRoot/SuitTL
 @onready var _rank_br: Label = $Panel/FaceRoot/InvertedCorner/RankBR
 @onready var _suit_br: Control = $Panel/FaceRoot/InvertedCorner/SuitBR
 @onready var _center_art: Control = $Panel/FaceRoot/CenterArt
 @onready var _back_root: Control = $Panel/BackRoot
+@onready var _back_tex: TextureRect = $Panel/BackRoot/BackTexture
 
 var data: CardData
 var face_up: bool = true:
@@ -32,13 +34,19 @@ var selected: bool = false:
 		_refresh_visual_state()
 
 var visual_state: CardHubTheme.CardVisualState = CardHubTheme.CardVisualState.NORMAL
-## Estilo Truco Gaudério: números 10/11/12 e arte por estilo A/B/C.
+## Estilo Truco Gaudério: números 10/11/12; sprites CardHub quando disponíveis.
 var gauderio_style: bool = false
-## Força estilo na galeria (-1 = GauderioArtConfig.resolve).
+## Força estilo procedural na galeria (-1 = config). Só fallback.
 var art_style_override: int = -1
+## Galeria: forçar crop original CC0 (não adaptado).
+var force_original_crop: bool = false
+## Galeria: forçar variante de verso ( -1 = config ).
+var back_variant_override: int = -1
 var _base_y: float = 0.0
 var _shake_tween: Tween
 var _hovering: bool = false
+var _using_face_sprite: bool = false
+var _using_back_sprite: bool = false
 
 
 func _ready() -> void:
@@ -61,6 +69,15 @@ func _ready() -> void:
 
 func resolved_art_style() -> int:
 	return GauderioArtConfig.resolve(art_style_override)
+
+
+func uses_sprite_art() -> bool:
+	return gauderio_style and GauderioCardTextures.use_sprites and not force_procedural_fallback()
+
+
+func force_procedural_fallback() -> bool:
+	## art_style_override >= 0 na galeria antiga; agora só se sprites desligados
+	return not GauderioCardTextures.use_sprites
 
 
 func apply_data(card: CardData) -> void:
@@ -160,14 +177,60 @@ func _apply_face() -> void:
 		return
 	_back_root.visible = not face_up
 	_face_root.visible = face_up
+	_sync_sprite_layers()
 	if face_up:
 		var stylebox: StyleBoxFlat = CardHubTheme.make_card_face_style()
-		if gauderio_style:
+		if gauderio_style and _using_face_sprite:
+			## Sprite já traz o papel; painel só para estados (borda)
+			stylebox.bg_color = Color(0, 0, 0, 0)
+			stylebox.set_border_width_all(0)
+		elif gauderio_style:
 			stylebox.bg_color = GauderioCardArt.face_paper(resolved_art_style())
 		_panel.add_theme_stylebox_override("panel", stylebox)
 	else:
 		_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_back_style())
 	_queue_art_redraw()
+
+
+func _sync_sprite_layers() -> void:
+	_using_face_sprite = false
+	_using_back_sprite = false
+	if _face_tex == null or _back_tex == null:
+		return
+	if gauderio_style and GauderioCardTextures.use_sprites and data != null:
+		var adapted := not force_original_crop
+		var face: Texture2D = GauderioCardTextures.get_face(data.suit, data.rank, adapted)
+		if face != null:
+			_face_tex.texture = face
+			_face_tex.visible = face_up
+			_using_face_sprite = true
+		else:
+			_face_tex.visible = false
+			_face_tex.texture = null
+	else:
+		_face_tex.visible = false
+		_face_tex.texture = null
+
+	if gauderio_style and GauderioCardTextures.use_sprites:
+		var bv := back_variant_override if back_variant_override >= 0 else -1
+		var back: Texture2D = GauderioCardTextures.get_back(bv)
+		if back != null:
+			_back_tex.texture = back
+			_back_tex.visible = not face_up
+			_using_back_sprite = true
+		else:
+			_back_tex.visible = false
+			_back_tex.texture = null
+	else:
+		_back_tex.visible = false
+		_back_tex.texture = null
+
+	var show_proc_chrome := face_up and not _using_face_sprite
+	_rank_tl.visible = show_proc_chrome
+	_rank_br.visible = show_proc_chrome
+	_suit_tl.visible = show_proc_chrome
+	_suit_br.get_parent().visible = show_proc_chrome
+	_center_art.visible = show_proc_chrome
 
 
 func _resolve_state() -> CardHubTheme.CardVisualState:
@@ -189,34 +252,51 @@ func _resolve_state() -> CardHubTheme.CardVisualState:
 func _refresh_visual_state() -> void:
 	if not is_node_ready() or _panel == null:
 		return
+	_sync_sprite_layers()
 	if not face_up:
-		_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_back_style())
+		if _using_back_sprite:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(0, 0, 0, 0)
+			sb.set_border_width_all(0)
+			_panel.add_theme_stylebox_override("panel", sb)
+		else:
+			_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_back_style())
 		modulate = Color.WHITE
 		return
 
 	var accent := CardHubTheme.AGED_GOLD
 	if data != null:
 		accent = CardHubTheme.suit_color(data.suit)
-		if gauderio_style:
+		if gauderio_style and not _using_face_sprite:
 			accent = GauderioCardArt.ink_for(data.suit, resolved_art_style())
 
 	var state := _resolve_state()
 	var face_sb := CardHubTheme.make_card_face_style(state, accent)
-	if gauderio_style:
+	if gauderio_style and _using_face_sprite:
+		face_sb.bg_color = Color(0, 0, 0, 0)
+		## Mantém borda de estado sobre o sprite
+		if state == CardHubTheme.CardVisualState.NORMAL:
+			face_sb.set_border_width_all(0)
+		## Manilha: contorno dourado discreto
+		if data != null and GauderioStrength.is_manilha(data):
+			face_sb.border_color = CardHubTheme.AGED_GOLD
+			face_sb.set_border_width_all(maxi(face_sb.get_border_width(SIDE_LEFT), 2))
+	elif gauderio_style:
 		face_sb.bg_color = GauderioCardArt.face_paper(resolved_art_style())
 	_panel.add_theme_stylebox_override("panel", face_sb)
 
-	var ink := accent
 	if state == CardHubTheme.CardVisualState.BLOCKED:
-		ink = CardHubTheme.STATE_BLOCKED
 		modulate = Color(0.82, 0.8, 0.76, 1.0)
+	elif CardHubTheme.is_high_contrast() and _using_face_sprite:
+		modulate = Color(1.08, 1.08, 1.05, 1.0)
 	else:
 		modulate = Color.WHITE
 
-	_rank_tl.add_theme_color_override("font_color", ink)
-	_rank_br.add_theme_color_override("font_color", ink)
-	_rank_tl.add_theme_font_size_override("font_size", CardHubTheme.FONT_CARD_RANK)
-	_rank_br.add_theme_font_size_override("font_size", CardHubTheme.FONT_CARD_RANK_SMALL)
+	if not _using_face_sprite:
+		_rank_tl.add_theme_color_override("font_color", accent)
+		_rank_br.add_theme_color_override("font_color", accent)
+		_rank_tl.add_theme_font_size_override("font_size", CardHubTheme.FONT_CARD_RANK)
+		_rank_br.add_theme_font_size_override("font_size", CardHubTheme.FONT_CARD_RANK_SMALL)
 	_queue_art_redraw()
 
 
@@ -232,7 +312,7 @@ func _queue_art_redraw() -> void:
 
 
 func _on_corner_suit_draw(node: Control) -> void:
-	if data == null or not face_up:
+	if data == null or not face_up or _using_face_sprite:
 		return
 	var color := CardHubTheme.suit_color(data.suit)
 	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
@@ -250,7 +330,7 @@ func _on_corner_suit_draw(node: Control) -> void:
 
 
 func _on_center_art_draw() -> void:
-	if data == null or not face_up or _center_art == null:
+	if data == null or not face_up or _center_art == null or _using_face_sprite:
 		return
 	var color := CardHubTheme.suit_color(data.suit)
 	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
@@ -273,7 +353,7 @@ func _on_center_art_draw() -> void:
 
 
 func _on_back_draw() -> void:
-	if face_up or _back_root == null:
+	if face_up or _back_root == null or _using_back_sprite:
 		return
 	if gauderio_style:
 		GauderioCardArt.draw_back(_back_root, Rect2(Vector2.ZERO, _back_root.size), resolved_art_style())

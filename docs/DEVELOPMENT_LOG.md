@@ -1,5 +1,14 @@
 # Development Log — CardHub
 
+## 2026-07-31 — Assets Tatú CC0 + adaptação CardHub
+
+- Pesquisa em `docs/CARD_ASSET_RESEARCH.md`; selecionado Cartas Tatú (CC0).
+- Folha original em `assets/cards/sources/tatu_cc0/`; 40 recortes + otimizados.
+- Adaptação CardHub remove TATÚ / ESTILO PARIS; versos A/B originais.
+- `GauderioCardTextures` + `CardView` com sprites e fallback procedural.
+- Galeria de aprovação (original × CardHub × mobile).
+- Suite `gauderio_assets`.
+
 ## 2026-07-31 — Propostas visuais A/B/C + Como Jogar Gaudério
 
 - Três estilos piloto (Tradicional / Gaudério Premium / Moderno) na galeria.

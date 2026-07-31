@@ -1,0 +1,590 @@
+{
+  "source": "assets/cards/sources/tatu_cc0/Cartas_Tatu.png",
+  "sheet_bbox": [
+    43,
+    60,
+    4797,
+    3011
+  ],
+  "suit_rows": [
+    "espadas",
+    "copas",
+    "ouros",
+    "paus"
+  ],
+  "rank_cols": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12
+  ],
+  "method": "uniform_10x4_v2",
+  "cards": {
+    "espadas_1.png": {
+      "suit": "espadas",
+      "rank": 1,
+      "size": [
+        440,
+        696
+      ],
+      "cell": [
+        17,
+        21,
+        459,
+        717
+      ]
+    },
+    "espadas_2.png": {
+      "suit": "espadas",
+      "rank": 2,
+      "size": [
+        431,
+        696
+      ],
+      "cell": [
+        493,
+        21,
+        934,
+        717
+      ]
+    },
+    "espadas_3.png": {
+      "suit": "espadas",
+      "rank": 3,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        968,
+        21,
+        1409,
+        717
+      ]
+    },
+    "espadas_4.png": {
+      "suit": "espadas",
+      "rank": 4,
+      "size": [
+        441,
+        695
+      ],
+      "cell": [
+        1443,
+        21,
+        1885,
+        717
+      ]
+    },
+    "espadas_5.png": {
+      "suit": "espadas",
+      "rank": 5,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        1919,
+        21,
+        2361,
+        717
+      ]
+    },
+    "espadas_6.png": {
+      "suit": "espadas",
+      "rank": 6,
+      "size": [
+        440,
+        696
+      ],
+      "cell": [
+        2395,
+        21,
+        2836,
+        717
+      ]
+    },
+    "espadas_7.png": {
+      "suit": "espadas",
+      "rank": 7,
+      "size": [
+        441,
+        693
+      ],
+      "cell": [
+        2870,
+        21,
+        3311,
+        717
+      ]
+    },
+    "espadas_10.png": {
+      "suit": "espadas",
+      "rank": 10,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        3345,
+        21,
+        3787,
+        717
+      ]
+    },
+    "espadas_11.png": {
+      "suit": "espadas",
+      "rank": 11,
+      "size": [
+        442,
+        694
+      ],
+      "cell": [
+        3821,
+        21,
+        4263,
+        717
+      ]
+    },
+    "espadas_12.png": {
+      "suit": "espadas",
+      "rank": 12,
+      "size": [
+        441,
+        695
+      ],
+      "cell": [
+        4297,
+        21,
+        4738,
+        717
+      ]
+    },
+    "copas_1.png": {
+      "suit": "copas",
+      "rank": 1,
+      "size": [
+        440,
+        696
+      ],
+      "cell": [
+        17,
+        759,
+        459,
+        1455
+      ]
+    },
+    "copas_2.png": {
+      "suit": "copas",
+      "rank": 2,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        493,
+        759,
+        934,
+        1455
+      ]
+    },
+    "copas_3.png": {
+      "suit": "copas",
+      "rank": 3,
+      "size": [
+        440,
+        696
+      ],
+      "cell": [
+        968,
+        759,
+        1409,
+        1455
+      ]
+    },
+    "copas_4.png": {
+      "suit": "copas",
+      "rank": 4,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        1443,
+        759,
+        1885,
+        1455
+      ]
+    },
+    "copas_5.png": {
+      "suit": "copas",
+      "rank": 5,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        1919,
+        759,
+        2361,
+        1455
+      ]
+    },
+    "copas_6.png": {
+      "suit": "copas",
+      "rank": 6,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        2395,
+        759,
+        2836,
+        1455
+      ]
+    },
+    "copas_7.png": {
+      "suit": "copas",
+      "rank": 7,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        2870,
+        759,
+        3311,
+        1455
+      ]
+    },
+    "copas_10.png": {
+      "suit": "copas",
+      "rank": 10,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        3345,
+        759,
+        3787,
+        1455
+      ]
+    },
+    "copas_11.png": {
+      "suit": "copas",
+      "rank": 11,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        3821,
+        759,
+        4263,
+        1455
+      ]
+    },
+    "copas_12.png": {
+      "suit": "copas",
+      "rank": 12,
+      "size": [
+        436,
+        696
+      ],
+      "cell": [
+        4297,
+        759,
+        4738,
+        1455
+      ]
+    },
+    "ouros_1.png": {
+      "suit": "ouros",
+      "rank": 1,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        17,
+        1497,
+        459,
+        2193
+      ]
+    },
+    "ouros_2.png": {
+      "suit": "ouros",
+      "rank": 2,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        493,
+        1497,
+        934,
+        2193
+      ]
+    },
+    "ouros_3.png": {
+      "suit": "ouros",
+      "rank": 3,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        968,
+        1497,
+        1409,
+        2193
+      ]
+    },
+    "ouros_4.png": {
+      "suit": "ouros",
+      "rank": 4,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        1443,
+        1497,
+        1885,
+        2193
+      ]
+    },
+    "ouros_5.png": {
+      "suit": "ouros",
+      "rank": 5,
+      "size": [
+        431,
+        696
+      ],
+      "cell": [
+        1919,
+        1497,
+        2361,
+        2193
+      ]
+    },
+    "ouros_6.png": {
+      "suit": "ouros",
+      "rank": 6,
+      "size": [
+        441,
+        695
+      ],
+      "cell": [
+        2395,
+        1497,
+        2836,
+        2193
+      ]
+    },
+    "ouros_7.png": {
+      "suit": "ouros",
+      "rank": 7,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        2870,
+        1497,
+        3311,
+        2193
+      ]
+    },
+    "ouros_10.png": {
+      "suit": "ouros",
+      "rank": 10,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        3345,
+        1497,
+        3787,
+        2193
+      ]
+    },
+    "ouros_11.png": {
+      "suit": "ouros",
+      "rank": 11,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        3821,
+        1497,
+        4263,
+        2193
+      ]
+    },
+    "ouros_12.png": {
+      "suit": "ouros",
+      "rank": 12,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        4297,
+        1497,
+        4738,
+        2193
+      ]
+    },
+    "paus_1.png": {
+      "suit": "paus",
+      "rank": 1,
+      "size": [
+        438,
+        696
+      ],
+      "cell": [
+        17,
+        2235,
+        459,
+        2931
+      ]
+    },
+    "paus_2.png": {
+      "suit": "paus",
+      "rank": 2,
+      "size": [
+        441,
+        694
+      ],
+      "cell": [
+        493,
+        2235,
+        934,
+        2931
+      ]
+    },
+    "paus_3.png": {
+      "suit": "paus",
+      "rank": 3,
+      "size": [
+        441,
+        694
+      ],
+      "cell": [
+        968,
+        2235,
+        1409,
+        2931
+      ]
+    },
+    "paus_4.png": {
+      "suit": "paus",
+      "rank": 4,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        1443,
+        2235,
+        1885,
+        2931
+      ]
+    },
+    "paus_5.png": {
+      "suit": "paus",
+      "rank": 5,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        1919,
+        2235,
+        2361,
+        2931
+      ]
+    },
+    "paus_6.png": {
+      "suit": "paus",
+      "rank": 6,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        2395,
+        2235,
+        2836,
+        2931
+      ]
+    },
+    "paus_7.png": {
+      "suit": "paus",
+      "rank": 7,
+      "size": [
+        441,
+        696
+      ],
+      "cell": [
+        2870,
+        2235,
+        3311,
+        2931
+      ]
+    },
+    "paus_10.png": {
+      "suit": "paus",
+      "rank": 10,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        3345,
+        2235,
+        3787,
+        2931
+      ]
+    },
+    "paus_11.png": {
+      "suit": "paus",
+      "rank": 11,
+      "size": [
+        442,
+        696
+      ],
+      "cell": [
+        3821,
+        2235,
+        4263,
+        2931
+      ]
+    },
+    "paus_12.png": {
+      "suit": "paus",
+      "rank": 12,
+      "size": [
+        439,
+        696
+      ],
+      "cell": [
+        4297,
+        2235,
+        4738,
+        2931
+      ]
+    }
+  }
+}

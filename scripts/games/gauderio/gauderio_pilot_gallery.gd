@@ -1,7 +1,6 @@
 extends Control
 
-## Galeria comparativa — três estilos piloto (A / B / C).
-## Dev: teclas 1/2/3 definem match_style; não aparece no menu do jogador.
+## Galeria de aprovação — CC0 original × adaptação CardHub × mobile.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/Card.tscn")
 
@@ -24,16 +23,13 @@ const PILOTS: Array = [
 func _ready() -> void:
 	move_child(_fx_host, get_child_count() - 1)
 	CardHubTheme.apply_title_label(_title, 26)
-	_title.text = "Propostas visuais — Truco Gaudério"
+	_title.text = "Aprovação visual — Cartas Tatú / CardHub"
 	CardHubTheme.apply_body_label(_hint, true)
-	_hint.text = "Dev: teclas 1 / 2 / 3 definem o estilo da partida (temporário). Galeria mostra os três."
+	_hint.text = "Colunas: original CC0 · adaptação CardHub · mobile. Dev: B alterna verso A/B."
 	CardHubTheme.apply_primary_button(_back)
 	_back.pressed.connect(func(): SceneNav.go_menu(get_tree()))
+	GauderioCardTextures.use_sprites = true
 	_build_rows()
-	## Demo leve dos carimbos
-	await get_tree().create_timer(0.4).timeout
-	if is_instance_valid(self):
-		GauderioFx.stamp_truco(_fx_host)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -42,68 +38,96 @@ func _unhandled_input(event: InputEvent) -> void:
 		accept_event()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_1:
-				GauderioArtConfig.set_dev_style(GauderioArtStyle.Id.TRADITIONAL)
-				_flash_dev("Match → Estilo A")
-			KEY_2:
-				GauderioArtConfig.set_dev_style(GauderioArtStyle.Id.GAUDERIO)
-				_flash_dev("Match → Estilo B")
-			KEY_3:
-				GauderioArtConfig.set_dev_style(GauderioArtStyle.Id.MODERN)
-				_flash_dev("Match → Estilo C")
-
-
-func _flash_dev(msg: String) -> void:
-	_hint.text = msg + "  (só desenvolvimento)"
-	GauderioFx.stamp_label(_fx_host, msg, CardHubTheme.AGED_GOLD, 0.7)
+		if event.keycode == KEY_B:
+			GauderioCardTextures.back_variant = 1 - GauderioCardTextures.back_variant
+			GauderioCardTextures.clear_cache()
+			_hint.text = "Verso ativo: %s" % ("A" if GauderioCardTextures.back_variant == 0 else "B")
+			_build_rows()
 
 
 func _build_rows() -> void:
 	for child in _rows.get_children():
 		child.queue_free()
-	for style in [
-		GauderioArtStyle.Id.TRADITIONAL,
-		GauderioArtStyle.Id.GAUDERIO,
-		GauderioArtStyle.Id.MODERN,
-	]:
-		_add_style_row(style)
+	_add_header_row()
+	for p in PILOTS:
+		_add_pilot_row(p[0], p[1])
+	_add_backs_row()
 
 
-func _add_style_row(style: int) -> void:
+func _add_header_row() -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	for t in ["Original CC0", "CardHub", "Mobile"]:
+		var lbl := Label.new()
+		lbl.text = t
+		lbl.custom_minimum_size = Vector2(100, 0)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		CardHubTheme.apply_title_label(lbl, 16)
+		row.add_child(lbl)
+	_rows.add_child(row)
+
+
+func _add_pilot_row(suit: String, rank: String) -> void:
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 4)
 	var lbl := Label.new()
-	lbl.text = GauderioArtStyle.display_name(style)
+	lbl.text = "%s %s" % [GauderioLabels.face_number(rank), suit.capitalize()]
+	CardHubTheme.apply_body_label(lbl)
+	box.add_child(lbl)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(_make_card(suit, rank, true, false, Vector2(90, 132)))
+	row.add_child(_make_card(suit, rank, false, false, Vector2(90, 132)))
+	row.add_child(_make_card(suit, rank, false, false, Vector2(56, 82)))
+	box.add_child(row)
+	_rows.add_child(box)
+
+
+func _add_backs_row() -> void:
+	var box := VBoxContainer.new()
+	var lbl := Label.new()
+	lbl.text = "Versos CardHub (A / B)"
 	CardHubTheme.apply_title_label(lbl, 18)
 	box.add_child(lbl)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 16)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	for p in PILOTS:
-		row.add_child(_make_card(p[0], p[1], style, true))
-	row.add_child(_make_card(CardSuit.OUROS, CardRank.V1, style, false))
+	row.add_child(_make_back_card(0, Vector2(90, 132)))
+	row.add_child(_make_back_card(1, Vector2(90, 132)))
+	row.add_child(_make_back_card(0, Vector2(56, 82)))
 	box.add_child(row)
 	_rows.add_child(box)
-	## Separador
-	var sep := Control.new()
-	sep.custom_minimum_size = Vector2(0, 12)
-	_rows.add_child(sep)
 
 
-func _make_card(suit: String, rank: String, style: int, face: bool) -> CardView:
+func _make_card(suit: String, rank: String, original: bool, _unused: bool, sz: Vector2) -> CardView:
 	var d := CardData.new()
 	d.setup(suit, rank)
 	d.special_type = CardSpecial.NONE
 	var v: CardView = CARD_SCENE.instantiate()
 	v.gauderio_style = true
-	v.art_style_override = style
-	v.custom_minimum_size = Vector2(88, 128)
+	v.force_original_crop = original
+	v.custom_minimum_size = sz
+	v.size = sz
 	v.apply_data(d)
-	if face:
-		v.show_face()
-	else:
-		v.show_back()
+	v.show_face()
+	v.interactable = false
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return v
+
+
+func _make_back_card(variant: int, sz: Vector2) -> CardView:
+	var d := CardData.new()
+	d.setup(CardSuit.OUROS, CardRank.V1)
+	d.special_type = CardSpecial.NONE
+	var v: CardView = CARD_SCENE.instantiate()
+	v.gauderio_style = true
+	v.back_variant_override = variant
+	v.custom_minimum_size = sz
+	v.size = sz
+	v.apply_data(d)
+	v.show_back()
 	v.interactable = false
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return v
