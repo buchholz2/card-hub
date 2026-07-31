@@ -1,5 +1,13 @@
 # Development Log — CardHub
 
+## 2026-07-31 — Propostas visuais A/B/C + Como Jogar Gaudério
+
+- Três estilos piloto (Tradicional / Gaudério Premium / Moderno) na galeria.
+- Figuras de corpo (Sota/Cavalo/Rei); efeitos leves TRUCO/RETRUCO/VALE 4.
+- Como Jogar atualizado para Truco Gaudério; legado Descarte em `MODO_DESCARTE.md`.
+- Dev: teclas 1/2/3 na galeria; partida não fixa estilo até aprovação.
+- Suite `gauderio_styles`.
+
 ## 2026-07-31 — Truco Gaudério 1v1 (modo principal)
 
 - Correção de produto: Modo Clássico → **Modo Descarte** (preservado).

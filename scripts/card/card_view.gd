@@ -32,8 +32,10 @@ var selected: bool = false:
 		_refresh_visual_state()
 
 var visual_state: CardHubTheme.CardVisualState = CardHubTheme.CardVisualState.NORMAL
-## Estilo Truco Gaudério: números 10/11/12 e arte piloto enriquecida.
+## Estilo Truco Gaudério: números 10/11/12 e arte por estilo A/B/C.
 var gauderio_style: bool = false
+## Força estilo na galeria (-1 = GauderioArtConfig.resolve).
+var art_style_override: int = -1
 var _base_y: float = 0.0
 var _shake_tween: Tween
 var _hovering: bool = false
@@ -55,6 +57,10 @@ func _ready() -> void:
 		apply_data(data)
 	else:
 		_refresh_visual_state()
+
+
+func resolved_art_style() -> int:
+	return GauderioArtConfig.resolve(art_style_override)
 
 
 func apply_data(card: CardData) -> void:
@@ -91,14 +97,14 @@ func set_blocked(blocked: bool) -> void:
 func play_error_shake() -> void:
 	if _shake_tween != null and _shake_tween.is_running():
 		_shake_tween.kill()
-	var origin := position.x
-	var prev := visual_state
+	var origin: float = position.x
+	var prev: CardHubTheme.CardVisualState = visual_state
 	visual_state = CardHubTheme.CardVisualState.INVALID
 	_refresh_visual_state()
 	SettingsFacade.try_vibrate(25)
-	var d1: float = SettingsFacade.get_tween_duration(0.04)
-	var d2: float = SettingsFacade.get_tween_duration(0.06)
-	var d3: float = SettingsFacade.get_tween_duration(0.04)
+	var d1: float = float(SettingsFacade.get_tween_duration(0.04))
+	var d2: float = float(SettingsFacade.get_tween_duration(0.06))
+	var d3: float = float(SettingsFacade.get_tween_duration(0.04))
 	if d1 <= 0.0 and d2 <= 0.0:
 		visual_state = prev
 		_refresh_visual_state()
@@ -128,11 +134,11 @@ func _on_mouse_entered() -> void:
 	_hovering = true
 	if interactable and face_up:
 		_base_y = position.y
-		var dur: float = SettingsFacade.get_tween_duration(0.08)
+		var dur: float = float(SettingsFacade.get_tween_duration(0.08))
 		if dur <= 0.0:
 			position.y = _base_y - 12.0
 		else:
-			var tw := create_tween()
+			var tw: Tween = create_tween()
 			tw.tween_property(self, "position:y", _base_y - 12.0, dur)
 	_refresh_visual_state()
 
@@ -140,11 +146,11 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	_hovering = false
 	if face_up:
-		var dur: float = SettingsFacade.get_tween_duration(0.08)
+		var dur: float = float(SettingsFacade.get_tween_duration(0.08))
 		if dur <= 0.0:
 			position.y = 0.0
 		else:
-			var tw := create_tween()
+			var tw: Tween = create_tween()
 			tw.tween_property(self, "position:y", 0.0, dur)
 	_refresh_visual_state()
 
@@ -155,7 +161,10 @@ func _apply_face() -> void:
 	_back_root.visible = not face_up
 	_face_root.visible = face_up
 	if face_up:
-		_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_face_style())
+		var stylebox: StyleBoxFlat = CardHubTheme.make_card_face_style()
+		if gauderio_style:
+			stylebox.bg_color = GauderioCardArt.face_paper(resolved_art_style())
+		_panel.add_theme_stylebox_override("panel", stylebox)
 	else:
 		_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_back_style())
 	_queue_art_redraw()
@@ -188,9 +197,14 @@ func _refresh_visual_state() -> void:
 	var accent := CardHubTheme.AGED_GOLD
 	if data != null:
 		accent = CardHubTheme.suit_color(data.suit)
+		if gauderio_style:
+			accent = GauderioCardArt.ink_for(data.suit, resolved_art_style())
 
 	var state := _resolve_state()
-	_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_face_style(state, accent))
+	var face_sb := CardHubTheme.make_card_face_style(state, accent)
+	if gauderio_style:
+		face_sb.bg_color = GauderioCardArt.face_paper(resolved_art_style())
+	_panel.add_theme_stylebox_override("panel", face_sb)
 
 	var ink := accent
 	if state == CardHubTheme.CardVisualState.BLOCKED:
@@ -224,7 +238,13 @@ func _on_corner_suit_draw(node: Control) -> void:
 	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
 		color = CardHubTheme.STATE_BLOCKED
 	if gauderio_style:
-		GauderioCardArt.draw_rich_suit(node, data.suit, node.size * 0.5, minf(node.size.x, node.size.y) * 0.85, color)
+		GauderioCardArt.draw_corner_suit(
+			node,
+			data.suit,
+			node.size * 0.5,
+			minf(node.size.x, node.size.y) * 0.85,
+			resolved_art_style()
+		)
 	else:
 		CardArt.draw_suit(node, data.suit, node.size * 0.5, minf(node.size.x, node.size.y) * 0.85, color)
 
@@ -238,13 +258,12 @@ func _on_center_art_draw() -> void:
 	var s := minf(_center_art.size.x, _center_art.size.y) * 0.9
 	var c := _center_art.size * 0.5
 	if gauderio_style:
-		GauderioCardArt.draw_ornamental_frame(_center_art, Rect2(Vector2.ZERO, _center_art.size), color)
-		if GauderioStrength.is_manilha(data):
-			GauderioCardArt.draw_manilha_glow(_center_art, Rect2(Vector2.ZERO, _center_art.size))
-		if CardArt.is_face_rank(data.rank):
-			GauderioCardArt.draw_rich_face(_center_art, data.rank, data.suit, c, s * 0.85, color)
-		else:
-			GauderioCardArt.draw_rich_suit(_center_art, data.suit, c, s * 0.72, color)
+		GauderioCardArt.draw_face(
+			_center_art,
+			data,
+			Rect2(Vector2.ZERO, _center_art.size),
+			resolved_art_style()
+		)
 		return
 	if CardArt.is_face_rank(data.rank):
 		CardArt.draw_face_figure(_center_art, data.rank, c, s * 0.85, color)
@@ -257,6 +276,6 @@ func _on_back_draw() -> void:
 	if face_up or _back_root == null:
 		return
 	if gauderio_style:
-		GauderioCardArt.draw_gauderio_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))
+		GauderioCardArt.draw_back(_back_root, Rect2(Vector2.ZERO, _back_root.size), resolved_art_style())
 	else:
 		CardArt.draw_card_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))

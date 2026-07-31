@@ -191,8 +191,10 @@ func _on_truco_pressed() -> void:
 func _on_hide_pressed() -> void:
 	_card_hidden = not _card_hidden
 	_hide_btn.text = "Mostrar" if _card_hidden else "Esconder"
-	## Feedback visual leve — não altera regras nesta fase
-	_south_hand.modulate.a = 0.35 if _card_hidden else 1.0
+	if _card_hidden:
+		GauderioFx.cover_card(_south_hand)
+	else:
+		_south_hand.modulate.a = 1.0
 
 
 func _on_truco_prompt(from_seat: int, to_stake: int, label: String) -> void:
@@ -374,14 +376,16 @@ func _fx_flash_color(c: Color) -> void:
 
 
 func _fx_truco_pulse(level: int) -> void:
-	var intensity := 0.25 + 0.12 * float(level)
+	match level:
+		4:
+			GauderioFx.stamp_vale4(self)
+		3:
+			GauderioFx.stamp_retruco(self)
+		_:
+			GauderioFx.stamp_truco(self)
+	var intensity := 0.2 + 0.1 * float(level)
 	_fx_flash_color(Color(0.9, 0.2, 0.15, intensity))
 
 
 func _fx_play_impact() -> void:
-	var dur: float = SettingsFacade.get_tween_duration(0.12)
-	if dur <= 0.0:
-		return
-	_trick_area.scale = Vector2(1.04, 1.04)
-	var tw := create_tween()
-	tw.tween_property(_trick_area, "scale", Vector2.ONE, dur)
+	GauderioFx.table_impact(_trick_area)
