@@ -26,14 +26,4 @@ static func display_name(suit: String) -> String:
 
 
 static func color(suit: String) -> Color:
-	match suit:
-		OUROS:
-			return Color("d4a017")
-		COPAS:
-			return Color("c0392b")
-		ESPADAS:
-			return Color("2c3e50")
-		PAUS:
-			return Color("1e8449")
-		_:
-			return Color.WHITE
+	return CardHubTheme.suit_color(suit)

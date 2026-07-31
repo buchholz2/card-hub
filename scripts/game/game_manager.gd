@@ -45,6 +45,7 @@ func start_new_match(match_seed: int = -1) -> void:
 		rng.seed = match_seed
 	else:
 		rng.randomize()
+	_sync_bot_from_settings()
 	_reset_match_data()
 	_set_state(MatchState.Value.SETUP)
 	draw_pile = SpanishDeck.shuffled(rng)
@@ -171,6 +172,7 @@ func choose_suit(suit: String) -> bool:
 func execute_bot_turn() -> void:
 	if state != MatchState.Value.BOT_TURN:
 		return
+	_sync_bot_from_settings()
 	bot.notify_turn_started()
 	var top := get_top()
 	var choice: CardData = bot.choose_play(bot_hand, top, active_suit)
@@ -197,9 +199,16 @@ func execute_bot_turn() -> void:
 func bot_auto_choose_suit() -> void:
 	if state != MatchState.Value.BOT_CHOOSING_SUIT:
 		return
+	_sync_bot_from_settings()
 	var suit: String = bot.choose_suit(bot_hand)
 	choose_suit(suit)
 
+
+func _sync_bot_from_settings() -> void:
+	var m := SettingsFacade.mgr()
+	if m != null:
+		bot.difficulty = str(m.bot_difficulty)
+	bot.human_card_count = player_hand.size()
 
 func _play_card(card: CardData, by_human: bool) -> void:
 	if _effect_lock:

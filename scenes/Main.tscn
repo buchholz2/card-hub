@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://born28nyeysr2"]
 
-[ext_resource type="Script" uid="uid://kl60c07hqg12" path="res://scripts/main.gd" id="1_elqb8"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_elqb8"]
+[ext_resource type="Script" path="res://scripts/ui/table_felt.gd" id="2_felt"]
 
-[node name="Main" type="Control" unique_id=788713600]
+[node name="Main" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,56 +12,94 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_elqb8")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1667061915]
-layout_mode = 0
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(0.101960786, 0.13725491, 0.19607843, 1)
+script = ExtResource("2_felt")
+base_color = Color(0.039215688, 0.18039216, 0.13333334, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=404535785]
-layout_mode = 0
+[node name="Vignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.22)
 
-[node name="MenuVBox" type="VBoxContainer" parent="CenterContainer" unique_id=1440210823]
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="MenuVBox" type="VBoxContainer" parent="CenterContainer/MenuPanel"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/MenuVBox" unique_id=487799338]
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuPanel/MenuVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9490196, 0.9607843, 0.972549, 1)
-theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.76862746, 0.6392157, 0.3529412, 1)
+theme_override_font_sizes/font_size = 56
 text = "CARDHUB"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/MenuVBox" unique_id=776221274]
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MenuPanel/MenuVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65882355, 0.7058824, 0.76862746, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7882353, 0.7490196, 0.68235296, 1)
+theme_override_font_sizes/font_size = 20
 text = "Jogo de Cartas"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="CenterContainer/MenuVBox" unique_id=2119427322]
-custom_minimum_size = Vector2(0, 24)
+[node name="Spacer" type="Control" parent="CenterContainer/MenuPanel/MenuVBox"]
+custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="CenterContainer/MenuVBox" unique_id=510787704]
-custom_minimum_size = Vector2(220, 44)
+[node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/MenuVBox"]
+custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Jogar"
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/MenuVBox" unique_id=1234647638]
-custom_minimum_size = Vector2(220, 44)
+[node name="HowToPlayButton" type="Button" parent="CenterContainer/MenuPanel/MenuVBox"]
+custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
+size_flags_horizontal = 4
+text = "Como jogar"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/MenuPanel/MenuVBox"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Configurações"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/MenuVBox" unique_id=1443936726]
-custom_minimum_size = Vector2(220, 44)
+[node name="CreditsButton" type="Button" parent="CenterContainer/MenuPanel/MenuVBox"]
+custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
+size_flags_horizontal = 4
+text = "Créditos"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuPanel/MenuVBox"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Sair"
 
-[connection signal="pressed" from="CenterContainer/MenuVBox/PlayButton" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CenterContainer/MenuVBox/SettingsButton" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CenterContainer/MenuVBox/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuPanel/MenuVBox/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuPanel/MenuVBox/HowToPlayButton" to="." method="_on_how_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuPanel/MenuVBox/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuPanel/MenuVBox/CreditsButton" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuPanel/MenuVBox/QuitButton" to="." method="_on_quit_pressed"]

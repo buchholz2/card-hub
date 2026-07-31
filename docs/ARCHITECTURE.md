@@ -6,27 +6,35 @@ Godot **4.7.1** / GDScript — CARDHUB para mobile e Steam.
 
 | Pasta | Função |
 | --- | --- |
-| `scenes/` | Main, GameBoard, Card |
-| `scripts/card/` | CardData, baralho, view |
-| `scripts/game/` | GameManager, GameRules, MatchState, BotController, GameBoard UI |
-| `scripts/audio/` | AudioManager (hooks; áudio opcional) |
-| `data/` | Dados futuros |
+| `scenes/` | Main, GameBoard, Card, Settings, HowToPlay, Credits |
+| `scripts/card/` | CardData, baralho, view, art |
+| `scripts/game/` | GameManager, GameRules, MatchState, BotController, HandSorter, GameBoard |
+| `scripts/settings/` | SettingsManager (autoload) |
+| `scripts/ui/` | Tema, feltro, telas auxiliares, SceneNav |
+| `scripts/audio/` | AudioManager (hooks) |
 | `tests/` | Suites `test_*.gd` (McpTestSuite) |
-| `docs/` | Design e histórico |
+| `docs/` | Design, settings, bots, acessibilidade |
+
+## Autoloads
+
+- `_mcp_game_helper` — Godot AI
+- `SettingsManager` — configurações persistentes
 
 ## Camadas
 
-- **UI** (`game_board.gd`, `card_view.gd`): input, animações, seletor de naipe, fim de partida.
-- **Controle** (`GameManager`): único dono do fluxo/estado da partida.
-- **Regras** (`GameRules`): validação, compra, reciclagem, efeitos (testáveis sem UI).
-- **Dados** (`CardData`, `SpanishDeck`): baralho espanhol 40 cartas.
+- **UI**: Main, Settings, HowToPlay, Credits, GameBoard, CardView
+- **Navegação**: `SceneNav` (change_scene, sem empilhar)
+- **Controle**: `GameManager`
+- **Regras**: `GameRules`
+- **Bot**: `BotController` + `BotDifficulty`
+- **Dados**: `CardData`, `SpanishDeck`
 
 ## Fluxo de cenas
 
-`Main.tscn` → `GameBoard.tscn` (Jogar) → Menu (voltar).
+`Main` → GameBoard | HowToPlay | Settings | Credits → Menu (Voltar / Escape nas auxiliares).
 
 ## Limitações atuais
 
 - Sem multiplayer / ranking / Steamworks.
-- Áudio apenas como hooks (sem samples obrigatórios).
-- Sem drag-and-drop (clique/toque).
+- Áudio apenas hooks.
+- Sem drag-and-drop.

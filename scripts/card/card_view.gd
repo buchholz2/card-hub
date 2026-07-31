@@ -1,17 +1,18 @@
 class_name CardView
 extends Control
 
-## View reutilizável de carta (frente/verso) com input e feedback.
+## View reutilizável de carta (frente/verso) com input e feedback visual.
 
 signal card_pressed(card_view: CardView)
 
-const FACE_SIZE := Vector2(72, 104)
-
 @onready var _panel: Panel = $Panel
-@onready var _rank_label: Label = $Panel/RankLabel
-@onready var _suit_label: Label = $Panel/SuitLabel
-@onready var _name_label: Label = $Panel/NameLabel
-@onready var _back_overlay: ColorRect = $Panel/BackOverlay
+@onready var _face_root: Control = $Panel/FaceRoot
+@onready var _rank_tl: Label = $Panel/FaceRoot/RankTL
+@onready var _suit_tl: Control = $Panel/FaceRoot/SuitTL
+@onready var _rank_br: Label = $Panel/FaceRoot/InvertedCorner/RankBR
+@onready var _suit_br: Control = $Panel/FaceRoot/InvertedCorner/SuitBR
+@onready var _center_art: Control = $Panel/FaceRoot/CenterArt
+@onready var _back_root: Control = $Panel/BackRoot
 
 var data: CardData
 var face_up: bool = true:
@@ -23,33 +24,47 @@ var interactable: bool = false
 var playable_hint: bool = false:
 	set(value):
 		playable_hint = value
-		_update_hint()
+		_refresh_visual_state()
+
+var selected: bool = false:
+	set(value):
+		selected = value
+		_refresh_visual_state()
+
+var visual_state: CardHubTheme.CardVisualState = CardHubTheme.CardVisualState.NORMAL
 var _base_y: float = 0.0
 var _shake_tween: Tween
+var _hovering: bool = false
 
 
 func _ready() -> void:
-	custom_minimum_size = FACE_SIZE
-	size = FACE_SIZE
+	custom_minimum_size = CardHubTheme.CARD_SIZE
+	size = CardHubTheme.CARD_SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	gui_input.connect(_on_gui_input)
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
+	_suit_tl.draw.connect(_on_corner_suit_draw.bind(_suit_tl))
+	_suit_br.draw.connect(_on_corner_suit_draw.bind(_suit_br))
+	_center_art.draw.connect(_on_center_art_draw)
+	_back_root.draw.connect(_on_back_draw)
 	_apply_face()
 	if data != null:
 		apply_data(data)
+	else:
+		_refresh_visual_state()
 
 
 func apply_data(card: CardData) -> void:
 	data = card
 	if not is_node_ready():
 		return
-	_rank_label.text = CardRank.short_label(card.rank)
-	_suit_label.text = CardSuit.display_name(card.suit).substr(0, 1)
-	_name_label.text = CardRank.display_name(card.rank)
-	_apply_style(CardSuit.color(card.suit))
+	var rank_text := CardRank.short_label(card.rank)
+	_rank_tl.text = rank_text
+	_rank_br.text = rank_text
 	_apply_face()
-	_update_hint()
+	_refresh_visual_state()
+	_queue_art_redraw()
 
 
 func show_back() -> void:
@@ -60,14 +75,36 @@ func show_face() -> void:
 	face_up = true
 
 
+func set_blocked(blocked: bool) -> void:
+	if blocked:
+		visual_state = CardHubTheme.CardVisualState.BLOCKED
+		interactable = false
+	_refresh_visual_state()
+
+
 func play_error_shake() -> void:
 	if _shake_tween != null and _shake_tween.is_running():
 		_shake_tween.kill()
 	var origin := position.x
+	var prev := visual_state
+	visual_state = CardHubTheme.CardVisualState.INVALID
+	_refresh_visual_state()
+	SettingsFacade.try_vibrate(25)
+	var d1: float = SettingsFacade.get_tween_duration(0.04)
+	var d2: float = SettingsFacade.get_tween_duration(0.06)
+	var d3: float = SettingsFacade.get_tween_duration(0.04)
+	if d1 <= 0.0 and d2 <= 0.0:
+		visual_state = prev
+		_refresh_visual_state()
+		return
 	_shake_tween = create_tween()
-	_shake_tween.tween_property(self, "position:x", origin + 6.0, 0.04)
-	_shake_tween.tween_property(self, "position:x", origin - 6.0, 0.06)
-	_shake_tween.tween_property(self, "position:x", origin, 0.04)
+	_shake_tween.tween_property(self, "position:x", origin + 6.0, maxf(d1, 0.01))
+	_shake_tween.tween_property(self, "position:x", origin - 6.0, maxf(d2, 0.01))
+	_shake_tween.tween_property(self, "position:x", origin, maxf(d3, 0.01))
+	_shake_tween.tween_callback(func():
+		visual_state = prev
+		_refresh_visual_state()
+	)
 
 
 func _on_gui_input(event: InputEvent) -> void:
@@ -82,52 +119,124 @@ func _on_gui_input(event: InputEvent) -> void:
 
 
 func _on_mouse_entered() -> void:
+	_hovering = true
 	if interactable and face_up:
 		_base_y = position.y
-		var tw := create_tween()
-		tw.tween_property(self, "position:y", _base_y - 10.0, 0.08)
+		var dur: float = SettingsFacade.get_tween_duration(0.08)
+		if dur <= 0.0:
+			position.y = _base_y - 12.0
+		else:
+			var tw := create_tween()
+			tw.tween_property(self, "position:y", _base_y - 12.0, dur)
+	_refresh_visual_state()
 
 
 func _on_mouse_exited() -> void:
+	_hovering = false
 	if face_up:
-		var tw := create_tween()
-		tw.tween_property(self, "position:y", 0.0, 0.08)
+		var dur: float = SettingsFacade.get_tween_duration(0.08)
+		if dur <= 0.0:
+			position.y = 0.0
+		else:
+			var tw := create_tween()
+			tw.tween_property(self, "position:y", 0.0, dur)
+	_refresh_visual_state()
 
 
 func _apply_face() -> void:
-	if _back_overlay == null:
+	if _back_root == null or _face_root == null:
 		return
-	_back_overlay.visible = not face_up
-	_rank_label.visible = face_up
-	_suit_label.visible = face_up
-	_name_label.visible = face_up
+	_back_root.visible = not face_up
+	_face_root.visible = face_up
+	if face_up:
+		_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_face_style())
+	else:
+		_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_back_style())
+	_queue_art_redraw()
 
 
-func _update_hint() -> void:
-	if data == null or not is_node_ready():
+func _resolve_state() -> CardHubTheme.CardVisualState:
+	if visual_state == CardHubTheme.CardVisualState.INVALID:
+		return CardHubTheme.CardVisualState.INVALID
+	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
+		return CardHubTheme.CardVisualState.BLOCKED
+	if selected:
+		return CardHubTheme.CardVisualState.SELECTED
+	if _hovering and interactable and face_up:
+		return CardHubTheme.CardVisualState.HOVER
+	if playable_hint and face_up and interactable:
+		return CardHubTheme.CardVisualState.VALID
+	if face_up and interactable and not playable_hint:
+		return CardHubTheme.CardVisualState.BLOCKED
+	return CardHubTheme.CardVisualState.NORMAL
+
+
+func _refresh_visual_state() -> void:
+	if not is_node_ready() or _panel == null:
 		return
-	var accent := CardSuit.color(data.suit)
-	if playable_hint and face_up:
-		modulate = Color(1.08, 1.08, 1.0, 1.0)
-		_apply_style(accent.lightened(0.15))
+	if not face_up:
+		_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_back_style())
+		modulate = Color.WHITE
+		return
+
+	var accent := CardHubTheme.AGED_GOLD
+	if data != null:
+		accent = CardHubTheme.suit_color(data.suit)
+
+	var state := _resolve_state()
+	_panel.add_theme_stylebox_override("panel", CardHubTheme.make_card_face_style(state, accent))
+
+	var ink := accent
+	if state == CardHubTheme.CardVisualState.BLOCKED:
+		ink = CardHubTheme.STATE_BLOCKED
+		modulate = Color(0.82, 0.8, 0.76, 1.0)
 	else:
 		modulate = Color.WHITE
-		_apply_style(accent)
+
+	_rank_tl.add_theme_color_override("font_color", ink)
+	_rank_br.add_theme_color_override("font_color", ink)
+	_rank_tl.add_theme_font_size_override("font_size", CardHubTheme.FONT_CARD_RANK)
+	_rank_br.add_theme_font_size_override("font_size", CardHubTheme.FONT_CARD_RANK_SMALL)
+	_queue_art_redraw()
 
 
-func _apply_style(accent: Color) -> void:
-	if _panel == null:
+func _queue_art_redraw() -> void:
+	if _suit_tl:
+		_suit_tl.queue_redraw()
+	if _suit_br:
+		_suit_br.queue_redraw()
+	if _center_art:
+		_center_art.queue_redraw()
+	if _back_root:
+		_back_root.queue_redraw()
+
+
+func _on_corner_suit_draw(node: Control) -> void:
+	if data == null or not face_up:
 		return
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("f7f4ef")
-	style.border_color = accent
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 6
-	style.content_margin_right = 6
-	style.content_margin_top = 6
-	style.content_margin_bottom = 6
-	_panel.add_theme_stylebox_override("panel", style)
-	_rank_label.add_theme_color_override("font_color", accent)
-	_suit_label.add_theme_color_override("font_color", accent)
-	_name_label.add_theme_color_override("font_color", accent.darkened(0.15))
+	var color := CardHubTheme.suit_color(data.suit)
+	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
+		color = CardHubTheme.STATE_BLOCKED
+	CardArt.draw_suit(node, data.suit, node.size * 0.5, minf(node.size.x, node.size.y) * 0.85, color)
+
+
+func _on_center_art_draw() -> void:
+	if data == null or not face_up or _center_art == null:
+		return
+	var color := CardHubTheme.suit_color(data.suit)
+	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
+		color = CardHubTheme.STATE_BLOCKED
+	var s := minf(_center_art.size.x, _center_art.size.y) * 0.9
+	var c := _center_art.size * 0.5
+	if CardArt.is_face_rank(data.rank):
+		CardArt.draw_face_figure(_center_art, data.rank, c, s * 0.85, color)
+		# Mini naipe abaixo da figura
+		CardArt.draw_suit(_center_art, data.suit, c + Vector2(0, s * 0.38), s * 0.28, color)
+	else:
+		CardArt.draw_suit(_center_art, data.suit, c, s * 0.72, color)
+
+
+func _on_back_draw() -> void:
+	if face_up or _back_root == null:
+		return
+	CardArt.draw_card_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))

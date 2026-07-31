@@ -48,22 +48,25 @@ A primeira carta do descarte **não ativa efeito**.
 
 ### Vitória imediata
 
-Ao jogar a **última** carta válida, a partida termina **na hora** — efeitos pendentes (incluindo escolha de naipe) **não** são resolvidos. Decisão documentada para simplicidade e clareza de fim de jogo.
+Ao jogar a **última** carta válida, a partida termina **na hora** — efeitos pendentes (incluindo escolha de naipe) **não** são resolvidos.
 
 ### Reciclagem da compra
 
-Compra vazia → cartas do descarte (exceto topo) voltam à compra e são embaralhadas. Se não houver cartas suficientes para um efeito (+2/+4), compra-se o disponível sem travar.
+Compra vazia → cartas do descarte (exceto topo) voltam à compra e são embaralhadas.
 
 ### Máquina de estados
 
 `SETUP` → `HUMAN_TURN` / `HUMAN_DRAW_RESULT` / `HUMAN_CHOOSING_SUIT` → `BOT_TURN` / `BOT_CHOOSING_SUIT` → `RESOLVING_EFFECT` → `GAME_OVER`
 
-Um estado ativo por vez; cliques bloqueados no turno do bot e na escolha de naipe; nada após `GAME_OVER`.
+### Bot (Alpha 2A)
 
-### Bot
+Três dificuldades: **Fácil**, **Normal**, **Difícil**. Detalhes em `docs/BOT_DIFFICULTIES.md`.  
+Velocidade configurável (rápida / normal / lenta). Nunca vê a mão humana.
 
-Prioridade: vitória → pressão (2/7/sota/rei) → comum preservando naipe numeroso → curingas por último → comprar. Naipe: mais frequente na mão; empate na ordem **ouros > copas > espadas > paus**. Delay 0,6–1,2 s. Não vê a mão humana.
+### Configurações (Alpha 2A)
+
+Persistidas em `user://cardhub_settings.cfg`. Ver `docs/SETTINGS.md` e `docs/ACCESSIBILITY.md`.
 
 ### Futuro
 
-Multiplayer, ranking, bot avançado, novos modos — fora desta etapa.
+Multiplayer, ranking, Steamworks, áudio definitivo — fora desta etapa.

@@ -1,116 +1,195 @@
 [gd_scene format=3 uid="uid://q6etenvmfi4r"]
 
-[ext_resource type="Script" uid="uid://c7ydly5wvis6" path="res://scripts/game/game_board.gd" id="1_nx74b"]
+[ext_resource type="Script" path="res://scripts/game/game_board.gd" id="1_nx74b"]
+[ext_resource type="Script" path="res://scripts/ui/table_felt.gd" id="2_felt"]
 
-[node name="GameBoard" type="Control" unique_id=1681941208]
+[node name="GameBoard" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_nx74b")
 
-[node name="Overlay" type="Control" parent="." unique_id=1019586369]
-anchors_preset = 0
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="Overlay" unique_id=614197453]
-layout_mode = 0
+[node name="Background" type="Control" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(0.101960786, 0.22745098, 0.18431373, 1)
+script = ExtResource("2_felt")
+base_color = Color(0.05882353, 0.23921569, 0.18039216, 1)
 
-[node name="Margin" type="MarginContainer" parent="Overlay" unique_id=518583960]
-layout_mode = 0
+[node name="Margin" type="MarginContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="Overlay/Margin" unique_id=2065046683]
+[node name="VBox" type="VBoxContainer" parent="Overlay/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="TopBar" type="HBoxContainer" parent="Overlay/Margin/VBox" unique_id=1368123007]
+[node name="TopBar" type="HBoxContainer" parent="Overlay/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BackButton" type="Button" parent="Overlay/Margin/VBox/TopBar" unique_id=1662170147]
-custom_minimum_size = Vector2(100, 36)
+[node name="BackButton" type="Button" parent="Overlay/Margin/VBox/TopBar"]
+custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 text = "Menu"
 
-[node name="TitleLabel" type="Label" parent="Overlay/Margin/VBox/TopBar" unique_id=755656515]
+[node name="TitleLabel" type="Label" parent="Overlay/Margin/VBox/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.9490196, 0.9607843, 0.972549, 1)
+theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.9019608, 1)
 theme_override_font_sizes/font_size = 22
 text = "Modo Clássico"
 
-[node name="StatusLabel" type="Label" parent="Overlay/Margin/VBox" unique_id=1402172529]
+[node name="TurnBadge" type="Label" parent="Overlay/Margin/VBox/TopBar"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8352941, 0.9098039, 0.8745098, 1)
+theme_override_colors/font_color = Color(0.76862746, 0.6392157, 0.3529412, 1)
+theme_override_font_sizes/font_size = 15
+text = "Seu turno"
+horizontal_alignment = 2
+
+[node name="StatusLabel" type="Label" parent="Overlay/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.9019608, 1)
 theme_override_font_sizes/font_size = 16
 text = "Preparando partida..."
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="BotSection" type="VBoxContainer" parent="Overlay/Margin/VBox" unique_id=64750584]
+[node name="BotSection" type="VBoxContainer" parent="Overlay/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+size_flags_stretch_ratio = 0.85
+theme_override_constants/separation = 6
 
-[node name="BotLabel" type="Label" parent="Overlay/Margin/VBox/BotSection" unique_id=1231202078]
+[node name="BotLabel" type="Label" parent="Overlay/Margin/VBox/BotSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65882355, 0.77254903, 0.72156864, 1)
-text = "Bot"
+theme_override_colors/font_color = Color(0.7882353, 0.7490196, 0.68235296, 1)
+theme_override_font_sizes/font_size = 15
+text = "Bot · 0 carta(s)"
 horizontal_alignment = 1
 
-[node name="BotHand" type="HBoxContainer" parent="Overlay/Margin/VBox/BotSection" unique_id=1121853725]
+[node name="BotHandScroll" type="ScrollContainer" parent="Overlay/Margin/VBox/BotSection"]
 layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="BotHand" type="HBoxContainer" parent="Overlay/Margin/VBox/BotSection/BotHandScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = -18
 alignment = 1
 
-[node name="TableRow" type="HBoxContainer" parent="Overlay/Margin/VBox" unique_id=1188978553]
+[node name="TableCenter" type="PanelContainer" parent="Overlay/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 28
+size_flags_stretch_ratio = 1.15
+
+[node name="TableInner" type="VBoxContainer" parent="Overlay/Margin/VBox/TableCenter"]
+layout_mode = 2
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="DrawPileSlot" type="Control" parent="Overlay/Margin/VBox/TableRow" unique_id=1995886394]
-custom_minimum_size = Vector2(88, 120)
+[node name="ActiveSuitLabel" type="Label" parent="Overlay/Margin/VBox/TableCenter/TableInner"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.9019608, 1)
+theme_override_font_sizes/font_size = 16
+text = "Naipe ativo: —"
+horizontal_alignment = 1
 
-[node name="DrawCount" type="Label" parent="Overlay/Margin/VBox/TableRow/DrawPileSlot" unique_id=1430479548]
-layout_mode = 0
+[node name="TableRow" type="HBoxContainer" parent="Overlay/Margin/VBox/TableCenter/TableInner"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="DrawPileSlot" type="Panel" parent="Overlay/Margin/VBox/TableCenter/TableInner/TableRow"]
+custom_minimum_size = Vector2(96, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="DrawCount" type="Label" parent="Overlay/Margin/VBox/TableCenter/TableInner/TableRow/DrawPileSlot"]
+layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
+offset_top = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.9019608, 1)
+theme_override_font_sizes/font_size = 13
 text = "Compra"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="DiscardPileSlot" type="Control" parent="Overlay/Margin/VBox/TableRow" unique_id=605779984]
-custom_minimum_size = Vector2(88, 120)
+[node name="DiscardPileSlot" type="Panel" parent="Overlay/Margin/VBox/TableCenter/TableInner/TableRow"]
+custom_minimum_size = Vector2(96, 128)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="PlayerSection" type="VBoxContainer" parent="Overlay/Margin/VBox" unique_id=1823329227]
+[node name="DiscardHint" type="Label" parent="Overlay/Margin/VBox/TableCenter/TableInner/TableRow/DiscardPileSlot"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.7882353, 0.7490196, 0.68235296, 1)
+theme_override_font_sizes/font_size = 12
+text = "Descarte"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="PlayerSection" type="VBoxContainer" parent="Overlay/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="PlayerLabel" type="Label" parent="Overlay/Margin/VBox/PlayerSection" unique_id=1701025531]
+[node name="PlayerLabel" type="Label" parent="Overlay/Margin/VBox/PlayerSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65882355, 0.77254903, 0.72156864, 1)
+theme_override_colors/font_color = Color(0.7882353, 0.7490196, 0.68235296, 1)
+theme_override_font_sizes/font_size = 15
 text = "Você"
 horizontal_alignment = 1
 
-[node name="PlayerHand" type="HBoxContainer" parent="Overlay/Margin/VBox/PlayerSection" unique_id=1431805068]
+[node name="PlayerHandScroll" type="ScrollContainer" parent="Overlay/Margin/VBox/PlayerSection"]
 layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="PlayerHand" type="HBoxContainer" parent="Overlay/Margin/VBox/PlayerSection/PlayerHandScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = -12
 alignment = 1

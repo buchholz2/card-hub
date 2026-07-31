@@ -1,5 +1,19 @@
 # Development Log — CardHub
 
+## 2026-07-31 — Fase Alpha 2A: Settings, bots e telas
+
+- `SettingsManager` (autoload) + `user://cardhub_settings.cfg`.
+- Telas Settings, HowToPlay, Credits + menu atualizado.
+- Bot easy/normal/hard; `HandSorter`; aplicação de acessibilidade/tema.
+- Docs: SETTINGS, BOT_DIFFICULTIES, ACCESSIBILITY.
+- Testes: suite `alpha2a` (+ classic_mode preservada).
+- Viewport padrão: 1280×720; screenshots em `docs/screenshots/alpha/fase2a/`.
+
+## 2026-07-31 — Fase Alpha 1: Identidade visual
+
+- `CardHubTheme`, `CardArt`, `TableFelt`.
+- Cartas, verso CH, menu e mesa redesenhados; responsividade básica.
+
 ## 2026-07-31 — Etapa 3: Partida completa vs bot
 
 - `GameManager` + `MatchState` + `GameRules` centralizam a partida.
