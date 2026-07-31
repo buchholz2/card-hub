@@ -36,7 +36,16 @@
 | Derivados | `assets/cards/gauderio/tatu_base/`, `tatu_opt/`, `cardhub/` |
 | Versos | Originais CardHub em `assets/cards/gauderio/backs/` |
 
-Ver também `docs/CARD_ASSET_RESEARCH.md`.
+Ver também `docs/CARD_ASSET_RESEARCH.md` e `docs/CARD_ART_RESEARCH_V2.md`.
+
+## Arte piloto V2 (2026-07-31)
+
+| Item | Detalhe |
+| --- | --- |
+| Pasta | `assets/cards/gauderio/pilot_v2/{a,b,c}/` |
+| Licença | Original CardHub (`pilot_v2/LICENSE.txt`) |
+| Padrão | Estilo **B** |
+| Status | Tatú **não** é mais o visual principal |
 
 ## Política
 

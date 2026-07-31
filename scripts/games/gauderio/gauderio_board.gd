@@ -37,6 +37,10 @@ var _card_hidden: bool = false
 
 
 func _ready() -> void:
+	GauderioCardTextures.use_sprites = true
+	GauderioCardTextures.art_pack = "pilot_v2"
+	if GauderioCardTextures.pilot_style not in ["a", "b", "c"]:
+		GauderioCardTextures.set_pilot_style("b")
 	_apply_theme()
 	_west_anchor.modulate.a = 0.35
 	_east_anchor.modulate.a = 0.35

@@ -1,0 +1,8 @@
+# Arte piloto V2 — CardHub original
+
+As imagens em `assets/cards/gauderio/pilot_v2/` são arte original
+produzida para o projeto CardHub (2026-07-31).
+
+Licença: Proprietary / CardHub project.
+Uso comercial: permitido no produto CardHub.
+Não copiar de Jogatina, Fournier ou outros jogos comerciais.

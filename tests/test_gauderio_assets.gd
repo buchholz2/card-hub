@@ -16,6 +16,7 @@ func setup() -> void:
 		DirAccess.remove_absolute(store.get_settings_path())
 	store.reset_to_defaults()
 	GauderioCardTextures.use_sprites = true
+	GauderioCardTextures.art_pack = "tatu"
 	GauderioCardTextures.clear_cache()
 
 
@@ -25,6 +26,8 @@ func teardown() -> void:
 		DirAccess.remove_absolute(store.get_settings_path())
 	SettingsFacade.clear_test_override()
 	GauderioCardTextures.use_sprites = true
+	GauderioCardTextures.art_pack = "pilot_v2"
+	GauderioCardTextures.set_pilot_style("b")
 	GauderioCardTextures.clear_cache()
 
 

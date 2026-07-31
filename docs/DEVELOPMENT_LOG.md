@@ -1,5 +1,11 @@
 # Development Log — CardHub
 
+## 2026-07-31 — Arte piloto V2 (Tatú rejeitada visualmente)
+
+- Pesquisa V2 em `docs/CARD_ART_RESEARCH_V2.md` — redesenho original.
+- Pacote `pilot_v2` estilos A/B/C; padrão **B**; Tatú fora do padrão.
+- Suite `gauderio_art_v2`.
+
 ## 2026-07-31 — Assets Tatú CC0 + adaptação CardHub
 
 - Pesquisa em `docs/CARD_ASSET_RESEARCH.md`; selecionado Cartas Tatú (CC0).
