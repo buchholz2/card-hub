@@ -1,0 +1,308 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/games/gauderio/gauderio_board.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/table_felt.gd" id="2"]
+
+[node name="GauderioBoard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="Table" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NorthSeat" type="VBoxContainer" parent="Table"]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 72.0
+offset_right = 200.0
+offset_bottom = 220.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Label" type="Label" parent="Table/NorthSeat"]
+layout_mode = 2
+text = "Bot"
+horizontal_alignment = 1
+
+[node name="Hand" type="HBoxContainer" parent="Table/NorthSeat"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="WestSeat" type="Control" parent="Table"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -60.0
+offset_right = 140.0
+offset_bottom = 60.0
+grow_vertical = 2
+
+[node name="Placeholder" type="Label" parent="Table/WestSeat"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "2v2
+futuro"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EastSeat" type="Control" parent="Table"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -60.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Placeholder" type="Label" parent="Table/EastSeat"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "2v2
+futuro"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterTrick" type="VBoxContainer" parent="Table"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -80.0
+offset_right = 160.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Table/CenterTrick"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SouthSeat" type="VBoxContainer" parent="Table"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -200.0
+offset_right = -200.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Hand" type="HBoxContainer" parent="Table/SouthSeat"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="Table/SouthSeat"]
+layout_mode = 2
+text = "Você"
+horizontal_alignment = 1
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="MenuButton" type="Button" parent="UI/TopBar"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "Menu"
+
+[node name="ScoreYou" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+text = "Você  0"
+
+[node name="ScoreBot" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+text = "Bot  0"
+
+[node name="HandValue" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mão: 1 pt"
+horizontal_alignment = 1
+
+[node name="TricksLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rodada 1/3"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "…"
+horizontal_alignment = 2
+
+[node name="ActionBar" type="HBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -52.0
+offset_right = 180.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TrucoButton" type="Button" parent="UI/ActionBar"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "Truco"
+
+[node name="HideButton" type="Button" parent="UI/ActionBar"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "Esconder"
+
+[node name="TrucoModal" type="PanelContainer" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -140.0
+offset_right = 160.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/TrucoModal"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/TrucoModal/VBox"]
+layout_mode = 2
+text = "TRUCO!"
+horizontal_alignment = 1
+
+[node name="AcceptButton" type="Button" parent="UI/TrucoModal/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Aceitar"
+
+[node name="FleeButton" type="Button" parent="UI/TrucoModal/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Fugir"
+
+[node name="RaiseButton" type="Button" parent="UI/TrucoModal/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Retruco"
+
+[node name="ResultPanel" type="PanelContainer" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResultLabel" type="Label" parent="UI/ResultPanel/VBox"]
+layout_mode = 2
+text = "Mão encerrada"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="UI/ResultPanel/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Próxima mão"
+
+[node name="FxFlash" type="ColorRect" parent="UI"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.85, 0.3, 0.35)

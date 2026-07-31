@@ -32,6 +32,8 @@ var selected: bool = false:
 		_refresh_visual_state()
 
 var visual_state: CardHubTheme.CardVisualState = CardHubTheme.CardVisualState.NORMAL
+## Estilo Truco Gaudério: números 10/11/12 e arte piloto enriquecida.
+var gauderio_style: bool = false
 var _base_y: float = 0.0
 var _shake_tween: Tween
 var _hovering: bool = false
@@ -59,7 +61,11 @@ func apply_data(card: CardData) -> void:
 	data = card
 	if not is_node_ready():
 		return
-	var rank_text := CardRank.short_label(card.rank)
+	var rank_text: String
+	if gauderio_style:
+		rank_text = GauderioLabels.face_number(card.rank)
+	else:
+		rank_text = CardRank.short_label(card.rank)
 	_rank_tl.text = rank_text
 	_rank_br.text = rank_text
 	_apply_face()
@@ -217,7 +223,10 @@ func _on_corner_suit_draw(node: Control) -> void:
 	var color := CardHubTheme.suit_color(data.suit)
 	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
 		color = CardHubTheme.STATE_BLOCKED
-	CardArt.draw_suit(node, data.suit, node.size * 0.5, minf(node.size.x, node.size.y) * 0.85, color)
+	if gauderio_style:
+		GauderioCardArt.draw_rich_suit(node, data.suit, node.size * 0.5, minf(node.size.x, node.size.y) * 0.85, color)
+	else:
+		CardArt.draw_suit(node, data.suit, node.size * 0.5, minf(node.size.x, node.size.y) * 0.85, color)
 
 
 func _on_center_art_draw() -> void:
@@ -228,9 +237,17 @@ func _on_center_art_draw() -> void:
 		color = CardHubTheme.STATE_BLOCKED
 	var s := minf(_center_art.size.x, _center_art.size.y) * 0.9
 	var c := _center_art.size * 0.5
+	if gauderio_style:
+		GauderioCardArt.draw_ornamental_frame(_center_art, Rect2(Vector2.ZERO, _center_art.size), color)
+		if GauderioStrength.is_manilha(data):
+			GauderioCardArt.draw_manilha_glow(_center_art, Rect2(Vector2.ZERO, _center_art.size))
+		if CardArt.is_face_rank(data.rank):
+			GauderioCardArt.draw_rich_face(_center_art, data.rank, data.suit, c, s * 0.85, color)
+		else:
+			GauderioCardArt.draw_rich_suit(_center_art, data.suit, c, s * 0.72, color)
+		return
 	if CardArt.is_face_rank(data.rank):
 		CardArt.draw_face_figure(_center_art, data.rank, c, s * 0.85, color)
-		# Mini naipe abaixo da figura
 		CardArt.draw_suit(_center_art, data.suit, c + Vector2(0, s * 0.38), s * 0.28, color)
 	else:
 		CardArt.draw_suit(_center_art, data.suit, c, s * 0.72, color)
@@ -239,4 +256,7 @@ func _on_center_art_draw() -> void:
 func _on_back_draw() -> void:
 	if face_up or _back_root == null:
 		return
-	CardArt.draw_card_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))
+	if gauderio_style:
+		GauderioCardArt.draw_gauderio_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))
+	else:
+		CardArt.draw_card_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))

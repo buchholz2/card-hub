@@ -4,7 +4,12 @@ extends RefCounted
 ## Rotas centralizadas — evita strings espalhadas e cenas empilhadas.
 
 const MAIN := "res://scenes/Main.tscn"
+## Modo Descarte (legado Alpha — modo adicional futuro)
 const GAME_BOARD := "res://scenes/GameBoard.tscn"
+const DESCARTE_BOARD := GAME_BOARD
+## Truco Gaudério (modo principal)
+const GAUDERIO_BOARD := "res://scenes/games/gauderio/GauderioBoard.tscn"
+const GAUDERIO_PILOT := "res://scenes/games/gauderio/PilotGallery.tscn"
 const SETTINGS := "res://scenes/Settings.tscn"
 const HOW_TO_PLAY := "res://scenes/HowToPlay.tscn"
 const CREDITS := "res://scenes/Credits.tscn"
@@ -21,7 +26,16 @@ static func go_menu(tree: SceneTree) -> void:
 
 
 static func go_game(tree: SceneTree) -> void:
-	go(tree, GAME_BOARD)
+	## Principal: Truco Gaudério
+	go(tree, GAUDERIO_BOARD)
+
+
+static func go_descarte(tree: SceneTree) -> void:
+	go(tree, DESCARTE_BOARD)
+
+
+static func go_gauderio(tree: SceneTree) -> void:
+	go(tree, GAUDERIO_BOARD)
 
 
 static func go_settings(tree: SceneTree) -> void:

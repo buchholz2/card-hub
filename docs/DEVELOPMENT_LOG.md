@@ -1,5 +1,14 @@
 # Development Log — CardHub
 
+## 2026-07-31 — Truco Gaudério 1v1 (modo principal)
+
+- Correção de produto: Modo Clássico → **Modo Descarte** (preservado).
+- Novo núcleo `scripts/games/gauderio/` + mesa 1v1 + bot + Truco/Retruco/Vale 4.
+- Cartas piloto (6) + docs RESEARCH/ASSET/TRUCO_GAUDERIO.
+- Suite de testes `gauderio` (+ 50 testes anteriores preservados).
+- Screenshots: `docs/screenshots/alpha/gauderio/`.
+- Simulação automática: partida até 12 pontos OK.
+
 ## 2026-07-31 — Fase Alpha 2A: Settings, bots e telas
 
 - `SettingsManager` (autoload) + `user://cardhub_settings.cfg`.

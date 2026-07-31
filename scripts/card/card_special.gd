@@ -1,7 +1,7 @@
 class_name CardSpecial
 extends RefCounted
 
-## Tipos especiais do Modo Clássico CardHub.
+## Tipos especiais do Modo Descarte (legado Alpha).
 
 const NONE := "none"
 const DRAW_TWO := "draw_two"

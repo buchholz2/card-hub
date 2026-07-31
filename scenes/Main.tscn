@@ -42,7 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 
 [node name="MenuVBox" type="VBoxContainer" parent="CenterContainer/MenuPanel"]
@@ -61,7 +61,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7882353, 0.7490196, 0.68235296, 1)
 theme_override_font_sizes/font_size = 20
-text = "Jogo de Cartas"
+text = "Truco Gaudério"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="CenterContainer/MenuPanel/MenuVBox"]
@@ -69,10 +69,22 @@ custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/MenuVBox"]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Jogar"
+
+[node name="PlayHint" type="Label" parent="CenterContainer/MenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7882353, 0.7490196, 0.68235296, 1)
+theme_override_font_sizes/font_size = 14
+text = "1 contra 1 — Contra o bot"
+horizontal_alignment = 1
+
+[node name="FutureBox" type="VBoxContainer" parent="CenterContainer/MenuPanel/MenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
 
 [node name="HowToPlayButton" type="Button" parent="CenterContainer/MenuPanel/MenuVBox"]
 custom_minimum_size = Vector2(260, 48)

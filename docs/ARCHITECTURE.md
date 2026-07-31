@@ -6,14 +6,17 @@ Godot **4.7.1** / GDScript — CARDHUB para mobile e Steam.
 
 | Pasta | Função |
 | --- | --- |
-| `scenes/` | Main, GameBoard, Card, Settings, HowToPlay, Credits |
-| `scripts/card/` | CardData, baralho, view, art |
-| `scripts/game/` | GameManager, GameRules, MatchState, BotController, HandSorter, GameBoard |
+| `scenes/` | Main, Settings, HowToPlay, Credits, Card |
+| `scenes/GameBoard.tscn` | **Modo Descarte** (preservado) |
+| `scenes/games/gauderio/` | Mesa Truco Gaudério + galeria piloto |
+| `scripts/card/` | CardData, baralho compartilhado, view, art |
+| `scripts/game/` | Lógica do **Modo Descarte** |
+| `scripts/games/gauderio/` | Regras / match / bot / mesa Gaudério |
 | `scripts/settings/` | SettingsManager (autoload) |
-| `scripts/ui/` | Tema, feltro, telas auxiliares, SceneNav |
-| `scripts/audio/` | AudioManager (hooks) |
-| `tests/` | Suites `test_*.gd` (McpTestSuite) |
-| `docs/` | Design, settings, bots, acessibilidade |
+| `scripts/ui/` | Tema, feltro, SceneNav |
+| `tests/` | classic_mode + alpha2a (Descarte) |
+| `tests/gauderio/` | Suite Truco Gaudério |
+| `docs/` | Design, settings, Truco, research, licenses |
 
 ## Autoloads
 
@@ -22,19 +25,17 @@ Godot **4.7.1** / GDScript — CARDHUB para mobile e Steam.
 
 ## Camadas
 
-- **UI**: Main, Settings, HowToPlay, Credits, GameBoard, CardView
-- **Navegação**: `SceneNav` (change_scene, sem empilhar)
-- **Controle**: `GameManager`
-- **Regras**: `GameRules`
-- **Bot**: `BotController` + `BotDifficulty`
-- **Dados**: `CardData`, `SpanishDeck`
+- **Modo principal**: `GauderioMatch` + `GauderioBoard` + `GauderioBot`
+- **Modo Descarte**: `GameManager` + `GameRules` + `BotController` (inalterado em regras)
+- **Compartilhado**: tema, settings, CardView, SceneNav
+- **Navegação**: `Jogar` → Gaudério; Descarte via `SceneNav.go_descarte` (menu futuro)
 
 ## Fluxo de cenas
 
-`Main` → GameBoard | HowToPlay | Settings | Credits → Menu (Voltar / Escape nas auxiliares).
+`Main` → GauderioBoard | HowToPlay | Settings | Credits → Menu.
 
 ## Limitações atuais
 
-- Sem multiplayer / ranking / Steamworks.
-- Áudio apenas hooks.
-- Sem drag-and-drop.
+- Sem multiplayer / Envido / Flor / 2v2 jogável.
+- Modo Descarte não listado como principal.
+- Arte piloto (6 cartas), não 40 finais.

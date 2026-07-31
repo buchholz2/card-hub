@@ -2,9 +2,13 @@
 
 ## Visão
 
-**CARDHUB** é um jogo de cartas original para mobile e Steam. O primeiro modo jogável é o **Modo Clássico CardHub**: ritmo de descarte compatível (inspiração de fluidez tipo UNO), baralho espanhol e identidade visual inspirada em truco espanhol — **sem** ser cópia de UNO nem truco tradicional.
+**CARDHUB** é um jogo de cartas original para mobile e Steam.
 
-## Modo Clássico — regras definitivas
+**Modo principal:** **Truco Gaudério** (ver `docs/TRUCO_GAUDERIO.md`).
+
+**Modo adicional (preservado):** **Modo Descarte** — antigo “Modo Clássico” Alpha (7 cartas, compra, efeitos). Voltará na seleção de modos; não é o modo principal.
+
+## Modo Descarte — regras (legado Alpha)
 
 | Item | Definição |
 | --- | --- |
