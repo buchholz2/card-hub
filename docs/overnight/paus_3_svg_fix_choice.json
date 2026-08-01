@@ -1,0 +1,22 @@
+{
+  "chosen": "svgfix_paus_3_v2",
+  "technical_ref": "card_clubs_03.svg via color-PCA on reference_crops/bastos_3.png + paus_3_svg_layout_overlay.png (manifest peaks noisy)",
+  "visual_ref": [
+    "paus_2",
+    "paus_5",
+    "paus_7"
+  ],
+  "angles_deg": {
+    "red_vertical": -89.8,
+    "yellow_TL_BR": 71.4,
+    "green_TR_BL": -60.6
+  },
+  "compared": [
+    "rejected_current",
+    "svgfix_v1_openX",
+    "svgfix_v2_chosen",
+    "svgfix_v3",
+    "prev_blue_ribbon"
+  ],
+  "new_hash": "318BA63FACA99594AA3A40705CB783C070E5683896F274585E6042BB5442FC57"
+}
