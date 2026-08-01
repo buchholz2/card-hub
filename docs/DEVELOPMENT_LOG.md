@@ -1,5 +1,47 @@
 # Development Log — CardHub
 
+## 2026-08-01 — Restaura arte aprovada do 3 de Paus
+
+- Versão anterior ornamentada com fita azul aprovada como arte final do 3 de Paus.
+- Restaurado por cópia byte a byte de `_paus_before_3_last_fix/paus_3.png` → `final/paus/paus_3.png`.
+- Demais 39 cartas intactas (SHA-256). Sem regeneração/recompressão.
+
+## 2026-08-01 — Paus 3 SVG layout fix
+
+- Somente `paus_3`; layout via PCA do crop SVG-source (`bastos_3` / `card_clubs_03.svg`).
+- Overlay: `paus_layout_guides/paus_3_svg_layout_overlay.png` (ângulos ~-90 / 71 / -61).
+- Estilo: `paus_2`, `paus_5`, `paus_7`. Escolhido `svgfix_v2` (feixe compacto).
+- Screens: `docs/screenshots/alpha/gauderio/paus_3_svg_fix/`.
+
+## 2026-08-01 — Paus 3 retry (layout tradicional)
+
+- Rejeitado open-X com cordão; regenerado `paus_3` v3 (feixe apertado estilo crop).
+- Comparado prev (fita azul) / rejected / v1–v3 → escolhido **v3**.
+- Demais cartas preservadas. Screens: `docs/screenshots/alpha/gauderio/paus_3_retry/`.
+
+## 2026-08-01 — Paus 3 last fix (cruzamento + fita)
+
+- Somente `paus_3` regenerado; demais Paus e outros naipes preservados (hashes).
+- Cruzamento X + vertical; amarração dourada discreta (sem laço azul dominante).
+- Refs: `paus_2`, `paus_5` + crop `bastos_3` (layout).
+- Screenshots: `docs/screenshots/alpha/gauderio/paus_final_last_fix/`.
+
+## 2026-08-01 — Paus refine final (2, 4, 10–12)
+
+- Regenerados só: `paus_2`, `paus_4`, `paus_10`, `paus_11`, `paus_12`.
+- Preservados: `paus_1`, `paus_3`, `paus_5`, `paus_6`, `paus_7` (hashes).
+- Estilo bastões alinhado a `paus_3`/`paus_7`; figuras 10–12 com Sota como master.
+- Screenshots: `docs/screenshots/alpha/gauderio/paus_refine_final/`.
+
+## 2026-08-01 — Paus color rework (naipe rejeitado → regenerado)
+
+- Somente Paus regenerado (Ouros/Copas/Espadas intactos — hashes baseline OK).
+- Bastões coloridos ornamentados: vermelho / verde / dourado + filigrana ouro.
+- Layout de `reference_crops/bastos_*`; full-card IA (sem patch/colagem).
+- `paus_6`/`paus_7` em 2ª tentativa (orientações); 3/4/5 aceitos na 1ª.
+- Screenshots: `docs/screenshots/alpha/gauderio/paus_color_rework/`.
+- Backup: `final/_paus_before_color_rework/`.
+
 ## 2026-08-01 — Overnight: Paus completo + baralho 40
 
 - Fase 0 baseline: `e754e27`, hashes 30 cartas, testes 136/136.
