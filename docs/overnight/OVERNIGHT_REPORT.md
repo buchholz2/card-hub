@@ -22,7 +22,7 @@
 | --- | --- |
 | `27fd516` | checkpoint: tres naipes prontos (pré-sessão) |
 | `e754e27` | checkpoint: baseline antes de bastos |
-| _(pendente)_ | feat: completa naipe de paus e integra baralho final |
+| `a30f8c8` | feat: completa naipe de paus e integra baralho final |
 
 ## Paus produzido
 
