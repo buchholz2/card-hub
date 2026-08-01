@@ -144,6 +144,18 @@ static func make_panel_style(
 	return s
 
 
+const DANGER := Color("8B2E2E")
+const DANGER_HOVER := Color("A33A3A")
+const ACCEPT_GREEN := Color("2E6B4A")
+const ACCEPT_HOVER := Color("3A855C")
+const TOUCH_MIN := Vector2(48, 48)
+const FONT_SCORE := 28
+const FONT_HUD := 15
+const ANIM_UI_ENTER := 0.4
+const ANIM_BUTTON_PRESS := 0.08
+const ANIM_MODAL_IN := 0.22
+
+
 static func make_button_style(kind: String = "normal") -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.set_corner_radius_all(RADIUS_BUTTON)
@@ -155,13 +167,13 @@ static func make_button_style(kind: String = "normal") -> StyleBoxFlat:
 	var border_hi := Color.WHITE if is_high_contrast() else AGED_GOLD
 	var border_dim := Color("E8E8E8") if is_high_contrast() else AGED_GOLD_DIM
 	match kind:
-		"hover":
+		"hover", "primary_hover":
 			s.bg_color = BORDO_LIGHT
 			s.border_color = border_hi
 			s.shadow_color = SHADOW
 			s.shadow_size = 8 if not reduce_fx() else 0
 			s.shadow_offset = Vector2(0, 3)
-		"pressed":
+		"pressed", "primary_pressed":
 			s.bg_color = LEATHER_DARK
 			s.border_color = border_dim
 			s.content_margin_top = SPACE_MD + 1
@@ -172,6 +184,44 @@ static func make_button_style(kind: String = "normal") -> StyleBoxFlat:
 		"secondary":
 			s.bg_color = LEATHER
 			s.border_color = border_dim
+		"secondary_hover":
+			s.bg_color = LEATHER.lightened(0.08)
+			s.border_color = border_hi
+		"danger":
+			s.bg_color = DANGER
+			s.border_color = border_hi
+		"danger_hover":
+			s.bg_color = DANGER_HOVER
+			s.border_color = border_hi
+		"accept":
+			s.bg_color = ACCEPT_GREEN
+			s.border_color = border_hi
+		"accept_hover":
+			s.bg_color = ACCEPT_HOVER
+			s.border_color = border_hi
+		"ghost":
+			s.bg_color = Color(0, 0, 0, 0.15)
+			s.border_color = Color(AGED_GOLD.r, AGED_GOLD.g, AGED_GOLD.b, 0.55)
+		"ghost_hover":
+			s.bg_color = Color(1, 1, 1, 0.08)
+			s.border_color = border_hi
+		"truco":
+			s.bg_color = BORDO
+			s.border_color = border_hi
+			s.shadow_color = SHADOW
+			s.shadow_size = 6 if not reduce_fx() else 0
+			s.shadow_offset = Vector2(0, 2)
+		"truco_hover":
+			s.bg_color = BORDO_LIGHT
+			s.border_color = Color.WHITE if is_high_contrast() else Color("E8C878")
+			s.shadow_size = 10 if not reduce_fx() else 0
+		"icon":
+			s.bg_color = Color(LEATHER.r, LEATHER.g, LEATHER.b, 0.85)
+			s.border_color = border_dim
+			s.content_margin_left = SPACE_MD
+			s.content_margin_right = SPACE_MD
+			s.content_margin_top = SPACE_MD
+			s.content_margin_bottom = SPACE_MD
 		_:
 			s.bg_color = BORDO
 			s.border_color = border_hi
@@ -179,6 +229,35 @@ static func make_button_style(kind: String = "normal") -> StyleBoxFlat:
 			s.shadow_size = 4 if not reduce_fx() else 0
 			s.shadow_offset = Vector2(0, 2)
 	return s
+
+
+static func button_variants() -> Array[String]:
+	return [
+		"primary", "secondary", "danger", "ghost", "icon",
+		"truco", "accept", "refuse", "disabled",
+	]
+
+
+static func apply_button_variant(button: Button, variant: String) -> void:
+	match variant:
+		"secondary":
+			apply_secondary_button(button)
+		"danger", "refuse":
+			apply_danger_button(button)
+		"ghost":
+			apply_ghost_button(button)
+		"icon":
+			apply_icon_button(button)
+		"truco":
+			apply_truco_button(button)
+		"accept":
+			apply_accept_button(button)
+		"disabled":
+			apply_primary_button(button)
+			button.disabled = true
+		_:
+			apply_primary_button(button)
+	ensure_touch_min(button)
 
 
 static func make_card_face_style(
@@ -280,11 +359,63 @@ static func apply_primary_button(button: Button) -> void:
 		_:
 			fs = FONT_BUTTON
 	button.add_theme_font_size_override("font_size", fs)
+	ensure_touch_min(button)
 
 
 static func apply_secondary_button(button: Button) -> void:
 	apply_primary_button(button)
 	button.add_theme_stylebox_override("normal", make_button_style("secondary"))
+	button.add_theme_stylebox_override("hover", make_button_style("secondary_hover"))
+	button.add_theme_stylebox_override("focus", make_button_style("secondary_hover"))
+	ensure_touch_min(button)
+
+
+static func apply_danger_button(button: Button) -> void:
+	apply_primary_button(button)
+	button.add_theme_stylebox_override("normal", make_button_style("danger"))
+	button.add_theme_stylebox_override("hover", make_button_style("danger_hover"))
+	button.add_theme_stylebox_override("focus", make_button_style("danger_hover"))
+	ensure_touch_min(button)
+
+
+static func apply_accept_button(button: Button) -> void:
+	apply_primary_button(button)
+	button.add_theme_stylebox_override("normal", make_button_style("accept"))
+	button.add_theme_stylebox_override("hover", make_button_style("accept_hover"))
+	button.add_theme_stylebox_override("focus", make_button_style("accept_hover"))
+	ensure_touch_min(button)
+
+
+static func apply_ghost_button(button: Button) -> void:
+	apply_primary_button(button)
+	button.add_theme_stylebox_override("normal", make_button_style("ghost"))
+	button.add_theme_stylebox_override("hover", make_button_style("ghost_hover"))
+	button.add_theme_stylebox_override("focus", make_button_style("ghost_hover"))
+	ensure_touch_min(button)
+
+
+static func apply_truco_button(button: Button) -> void:
+	apply_primary_button(button)
+	button.add_theme_stylebox_override("normal", make_button_style("truco"))
+	button.add_theme_stylebox_override("hover", make_button_style("truco_hover"))
+	button.add_theme_stylebox_override("focus", make_button_style("truco_hover"))
+	ensure_touch_min(button)
+
+
+static func apply_icon_button(button: Button) -> void:
+	apply_primary_button(button)
+	button.add_theme_stylebox_override("normal", make_button_style("icon"))
+	button.add_theme_stylebox_override("hover", make_button_style("secondary_hover"))
+	button.add_theme_stylebox_override("focus", make_button_style("secondary_hover"))
+	button.custom_minimum_size = TOUCH_MIN
+	ensure_touch_min(button)
+
+
+static func ensure_touch_min(control: Control) -> void:
+	if control == null:
+		return
+	var m := control.custom_minimum_size
+	control.custom_minimum_size = Vector2(maxf(m.x, TOUCH_MIN.x), maxf(m.y, TOUCH_MIN.y))
 
 
 static func apply_title_label(label: Label, size: int = FONT_TITLE) -> void:
