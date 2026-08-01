@@ -3,6 +3,7 @@ extends Control
 ## Mesa Truco Gaudério 1v1 — preparada para 4 assentos.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/Card.tscn")
+const RotateOverlayScript := preload("res://scripts/ui/rotate_device_overlay.gd")
 
 @onready var _background: Control = $Background
 @onready var _score_you: Label = $UI/TopBar/ScoreYou
@@ -75,6 +76,7 @@ func _ready() -> void:
 	_settings_overlay = SettingsOverlay.new()
 	add_child(_settings_overlay)
 	_settings_overlay.closed.connect(_on_settings_overlay_closed)
+	add_child(RotateOverlayScript.new())
 	_start_match()
 
 

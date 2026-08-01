@@ -11,15 +11,17 @@ const CARD_SCENE: PackedScene = preload("res://scenes/Card.tscn")
 
 
 func _ready() -> void:
+	GauderioCardTextures.apply_match_redraw_preview()
 	_apply_chrome()
 	_build_content()
+	add_child(preload("res://scripts/ui/rotate_device_overlay.gd").new())
 	_back.pressed.connect(func(): SceneNav.go_menu(get_tree()))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		SceneNav.go_menu(get_tree())
-		accept_event()
+		get_viewport().set_input_as_handled()
 
 
 func _apply_chrome() -> void:

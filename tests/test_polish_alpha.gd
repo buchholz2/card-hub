@@ -65,3 +65,11 @@ func test_reduced_motion_and_vibration() -> void:
 	assert_true(short <= 0.08)
 	SettingsFacade.try_vibrate(5)
 	SettingsFacade.clear_test_override()
+
+
+func test_rotate_overlay_class_exists() -> void:
+	var script: GDScript = load("res://scripts/ui/rotate_device_overlay.gd") as GDScript
+	assert_true(script != null)
+	var overlay: CanvasLayer = script.new() as CanvasLayer
+	assert_true(overlay != null)
+	overlay.free()

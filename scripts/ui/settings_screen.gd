@@ -9,6 +9,7 @@ extends Control
 @onready var _reset_btn: Button = $Margin/VBox/BottomBar/ResetButton
 @onready var _back_btn: Button = $Margin/VBox/BottomBar/BackButton
 @onready var _background: Control = $Background
+@onready var _margin: MarginContainer = $Margin
 
 var _controls: Dictionary = {}
 var _updating: bool = false
@@ -22,12 +23,15 @@ func _ready() -> void:
 	_back_btn.pressed.connect(_on_back)
 	SettingsFacade.S().settings_reloaded.connect(_load_into_controls)
 	SettingsFacade.S().settings_reset.connect(_load_into_controls)
+	add_child(preload("res://scripts/ui/rotate_device_overlay.gd").new())
+	get_viewport().size_changed.connect(_apply_readable_column)
+	_apply_readable_column()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_on_back()
-		accept_event()
+		get_viewport().set_input_as_handled()
 
 
 func _apply_chrome() -> void:
@@ -43,6 +47,16 @@ func _apply_chrome() -> void:
 	_reset_btn.custom_minimum_size = Vector2(200, 48)
 	_back_btn.custom_minimum_size = Vector2(160, 48)
 	_restyle_dynamic_labels()
+
+
+func _apply_readable_column() -> void:
+	## Evita faixa vazia enorme entre rótulos e controles em monitores largos.
+	if _margin == null:
+		return
+	var w: float = get_viewport().get_visible_rect().size.x
+	var side: float = maxf(24.0, (w - 720.0) * 0.5)
+	_margin.add_theme_constant_override("margin_left", int(side))
+	_margin.add_theme_constant_override("margin_right", int(side))
 
 
 func _restyle_dynamic_labels() -> void:

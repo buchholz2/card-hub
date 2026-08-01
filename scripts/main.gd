@@ -2,6 +2,8 @@ extends Control
 
 ## Menu principal — Truco Gaudério como modo principal; Descarte preservado.
 
+const RotateOverlayScript := preload("res://scripts/ui/rotate_device_overlay.gd")
+
 @onready var _background: Control = $Background
 @onready var _vignette: ColorRect = $Vignette
 @onready var _panel: PanelContainer = $CenterContainer/MenuPanel
@@ -25,6 +27,7 @@ func _ready() -> void:
 	_build_mode_section()
 	_ensure_version_label()
 	_apply_platform_chrome()
+	add_child(RotateOverlayScript.new())
 	await get_tree().process_frame
 	_play_enter_animation()
 	_play.grab_focus()
