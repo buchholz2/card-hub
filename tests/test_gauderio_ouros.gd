@@ -92,8 +92,8 @@ func test_fallback_for_other_suits() -> void:
 	GauderioCardTextures.clear_cache()
 	## Ouros final existe
 	assert_true(GauderioCardTextures.get_face(CardSuit.OUROS, CardRank.V1) != null)
-	## Paus 2 sem arte final/piloto → null (fallback procedural)
-	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V2) == null)
+	## Paus agora também tem arte final
+	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V2) != null)
 	assert_true(GauderioCardTextures.prefers_neutral_procedural())
 
 

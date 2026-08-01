@@ -77,6 +77,16 @@ Ver também `docs/CARD_ASSET_RESEARCH.md` e `docs/CARD_ART_RESEARCH_V2.md`.
 | Proibido | Copiar formas/personagens/traços/texturas; colar vetores; incluir SVGs no build |
 | Truco Gaudério | Ranks 8 e 9 ignorados |
 
+## Arte final Paus (2026-08-01)
+
+| Item | Detalhe |
+| --- | --- |
+| Pasta | `assets/cards/gauderio/final/paus/` |
+| Arquivos | `paus_1`…`paus_7`, `paus_10`…`paus_12` (sem 8/9) |
+| Pipeline | IA full-card + `tools/import_paus_suit.py` |
+| Layout | `reference_crops/bastos_*` (+ manifesto local `paus/source/layout_manifest.json`) |
+| Licença | Arte gerada CardHub (não deriva vetorial do SVG CC BY-SA) |
+
 ## Política
 
 - Só incorporar com licença comercial clara.

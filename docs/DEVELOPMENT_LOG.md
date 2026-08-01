@@ -1,5 +1,16 @@
 # Development Log — CardHub
 
+## 2026-08-01 — Overnight: Paus completo + baralho 40
+
+- Fase 0 baseline: `e754e27`, hashes 30 cartas, testes 136/136.
+- Paus 1–7/10–12 gerados por IA (full card); `final/paus/paus_*.png`.
+- Layout primário: `reference_crops/bastos_*` (SVG bastos ruidoso).
+- `paus_7` regenerado até v4 (orientações 3-1-3).
+- Integração: `final_face_path` usa pasta `paus/`; suites `gauderio_paus` + `gauderio_full_deck`.
+- Testes finais: **150/150**.
+- Galerias: `docs/screenshots/alpha/gauderio/final_deck/paus/` + `full_review/`.
+- Auditoria: `docs/overnight/card_audit.json` (40 approved; notas humanas de textura madeira).
+
 ## 2026-08-01 — Referência técnica SVG (layout only)
 
 - Upstream: `gjenkins20/spanish-playing-cards-svg` (CC BY-SA 3.0) — clone só pesquisa, gitignored.

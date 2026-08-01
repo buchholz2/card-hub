@@ -1,7 +1,7 @@
 # Direção de arte — baralho Truco Gaudério
 
-**Status:** naipe **Ouros** completo em `final/ouros/` (7 preservado).  
-Piloto aprovado = direção; demais naipes ainda piloto/fallback.
+**Status:** baralho final **40/40** em `final/{ouros,copas,espadas,paus}/` (ranks 1–7, 10–12).  
+Piloto aprovado = direção; SVG espanhol = só referência técnica de layout (não embutido).
 
 ## Decisão atual
 
@@ -9,10 +9,11 @@ Piloto aprovado = direção; demais naipes ainda piloto/fallback.
 | --- | --- |
 | Estilo A / B / C | **Rejeitados** |
 | redraw_v1 (programático) | **Rejeitado** (simplório / ícone) |
-| redraw_ai (IA de imagem) | **Piloto em preview** (6 cartas + verso) |
+| redraw_ai (IA de imagem) | Piloto histórico; finais em `final/` |
 | Folha de referência | Estrutura + identidade (`references/spanish_deck_sheet/`) |
 | Recortes | 40 em `reference_crops/` — **não** são arte de jogo |
-| Produzir 40 redesenhadas agora | **Não** — aguardar aprovação do piloto IA |
+| Spanish SVG layout | Coords em `references/spanish_svg_layout/` — **sem** embedding CC BY-SA |
+| Produzir 40 redesenhadas | **Concluído** (overnight 2026-08-01) |
 | Distribuição | **3 cartas** por jogador |
 
 ## Motivos da rejeição do piloto

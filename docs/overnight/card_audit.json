@@ -1,0 +1,355 @@
+{
+  "cards": {
+    "ouros_ouros_1": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "12D1F30D4B8326FB15F06B25F7699D24F71F0EDFBBC41BB3FF900F93C063E3EF",
+      "hash_after": "12D1F30D4B8326FB15F06B25F7699D24F71F0EDFBBC41BB3FF900F93C063E3EF"
+    },
+    "ouros_ouros_10": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "DD66C80F31F83CFF8FFD37A5CA1C2A0D0E14942798C7F7507A5456EA8D5B0799",
+      "hash_after": "DD66C80F31F83CFF8FFD37A5CA1C2A0D0E14942798C7F7507A5456EA8D5B0799"
+    },
+    "ouros_ouros_11": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "9B114C3FAC33153697021EF861C64FB53FF3316B8B50AEE9992476F2D89943FE",
+      "hash_after": "9B114C3FAC33153697021EF861C64FB53FF3316B8B50AEE9992476F2D89943FE"
+    },
+    "ouros_ouros_12": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "21F881AC7A202357328E5091E4EDF3F7236C9316798228689AC912DADAB6F64D",
+      "hash_after": "21F881AC7A202357328E5091E4EDF3F7236C9316798228689AC912DADAB6F64D"
+    },
+    "ouros_ouros_2": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "1D4E6F9D6BFE00045E3225AB1B2E341672F28027404D332E143226DC8E010676",
+      "hash_after": "1D4E6F9D6BFE00045E3225AB1B2E341672F28027404D332E143226DC8E010676"
+    },
+    "ouros_ouros_3": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "B63DDD46FE3240BCD3E003CAEDC0462455E0B2FEE1C225AF13BA42912C7BCC4C",
+      "hash_after": "B63DDD46FE3240BCD3E003CAEDC0462455E0B2FEE1C225AF13BA42912C7BCC4C"
+    },
+    "ouros_ouros_4": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "2531FA0E4BC42EA50986A8BB3D741F671C2DBEE3EAB95AFD74CB5C3E47D10484",
+      "hash_after": "2531FA0E4BC42EA50986A8BB3D741F671C2DBEE3EAB95AFD74CB5C3E47D10484"
+    },
+    "ouros_ouros_5": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "1A270CD8D71DC98A8C65F6699EDC366E232C543C0DC102B271F8012226340E15",
+      "hash_after": "1A270CD8D71DC98A8C65F6699EDC366E232C543C0DC102B271F8012226340E15"
+    },
+    "ouros_ouros_6": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "C16AE5C22BD60DECBAD15F8590C20EAF0791B370A6ED9FCDA1DF72B0B42B9623",
+      "hash_after": "C16AE5C22BD60DECBAD15F8590C20EAF0791B370A6ED9FCDA1DF72B0B42B9623"
+    },
+    "ouros_ouros_7": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "4E3ABF27EFAC32462A3542F985DA1F218437C1D595171A71159DB5A0535326EA",
+      "hash_after": "4E3ABF27EFAC32462A3542F985DA1F218437C1D595171A71159DB5A0535326EA"
+    },
+    "copas_copas_1": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "51A073D84ADC05CBD78104B2670F41CDCC3A80453934373215F05D71B52358EF",
+      "hash_after": "51A073D84ADC05CBD78104B2670F41CDCC3A80453934373215F05D71B52358EF"
+    },
+    "copas_copas_10": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "D498B7BFAD411481446A872875C26BAE91F4BCC2A4E4322B4FB0D4F4DCAF624D",
+      "hash_after": "D498B7BFAD411481446A872875C26BAE91F4BCC2A4E4322B4FB0D4F4DCAF624D"
+    },
+    "copas_copas_11": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "942B09869A627317E695BA6263458950BF5672052B26F7449CE4DB60F9D99303",
+      "hash_after": "942B09869A627317E695BA6263458950BF5672052B26F7449CE4DB60F9D99303"
+    },
+    "copas_copas_12": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "C665E94CC2067491FF169111721FBB84E77C538942DB34722C0A0A44F5D3D01A",
+      "hash_after": "C665E94CC2067491FF169111721FBB84E77C538942DB34722C0A0A44F5D3D01A"
+    },
+    "copas_copas_2": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "5748ADFEEB95D1D28F9B33A92CC269BE09D5F4671BCE428246CE43227D14A5E7",
+      "hash_after": "5748ADFEEB95D1D28F9B33A92CC269BE09D5F4671BCE428246CE43227D14A5E7"
+    },
+    "copas_copas_3": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "D0891D26FF3E05171A6047B9E9C205054F66A3658A3912805EE1D2F0D8C058EC",
+      "hash_after": "D0891D26FF3E05171A6047B9E9C205054F66A3658A3912805EE1D2F0D8C058EC"
+    },
+    "copas_copas_4": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "7C3C704CC68CB94F72853D96254FC6361549FC2E880D05621654A3D2ED53B5DC",
+      "hash_after": "7C3C704CC68CB94F72853D96254FC6361549FC2E880D05621654A3D2ED53B5DC"
+    },
+    "copas_copas_5": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "0A207DAF8EC05FC3D6011C2DCA36795B3E3FDF2E4DC858240F8842E565D3BBAB",
+      "hash_after": "0A207DAF8EC05FC3D6011C2DCA36795B3E3FDF2E4DC858240F8842E565D3BBAB"
+    },
+    "copas_copas_6": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "F3261EC52E51157B0DC6C7EEE2ECFB0180EC7800BB903ACDA425B1321200899C",
+      "hash_after": "F3261EC52E51157B0DC6C7EEE2ECFB0180EC7800BB903ACDA425B1321200899C"
+    },
+    "copas_copas_7": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "0E7370CBE40159696CFA6ADEE1750F79BEEC3359786F9F881DDD3EC75A243C17",
+      "hash_after": "0E7370CBE40159696CFA6ADEE1750F79BEEC3359786F9F881DDD3EC75A243C17"
+    },
+    "espadas_espadas_1": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "90AC747FD2819E391724F6E16F2C2148EB288069127970A2AF1A30C29F6CFC27",
+      "hash_after": "90AC747FD2819E391724F6E16F2C2148EB288069127970A2AF1A30C29F6CFC27"
+    },
+    "espadas_espadas_10": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "A8624C9A177A4D4DABC1217A99EB81C156FA933301EF926C6B897C0147C10D13",
+      "hash_after": "A8624C9A177A4D4DABC1217A99EB81C156FA933301EF926C6B897C0147C10D13"
+    },
+    "espadas_espadas_11": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "FA1D3A6EF9A34DD813629E2129FF1DB7B0A4E666E67C482A5BD318D8770A9DF0",
+      "hash_after": "FA1D3A6EF9A34DD813629E2129FF1DB7B0A4E666E67C482A5BD318D8770A9DF0"
+    },
+    "espadas_espadas_12": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "24B8DC164CA940CE01A6D2942F6DDFB9407CAEC7E0255B2F94594B942984A744",
+      "hash_after": "24B8DC164CA940CE01A6D2942F6DDFB9407CAEC7E0255B2F94594B942984A744"
+    },
+    "espadas_espadas_2": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "A34288956EBC7D93659FEA09FF8012EA996AC8F3C6600E05F4033855054D7C96",
+      "hash_after": "A34288956EBC7D93659FEA09FF8012EA996AC8F3C6600E05F4033855054D7C96"
+    },
+    "espadas_espadas_3": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "E96D0CC7EFF7755A78874F004582F3002B6D3F10626342E7BB0F6518B44983DD",
+      "hash_after": "E96D0CC7EFF7755A78874F004582F3002B6D3F10626342E7BB0F6518B44983DD"
+    },
+    "espadas_espadas_4": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "30043F4BF2DC812A47FD6FA71BE1989F64430CE8F84BD16B7E5AB73A091721BA",
+      "hash_after": "30043F4BF2DC812A47FD6FA71BE1989F64430CE8F84BD16B7E5AB73A091721BA"
+    },
+    "espadas_espadas_5": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "06BB23A9F3BD8932BAC226E34EF4D7426537970FD5967675311C23F3CB0EE5E2",
+      "hash_after": "06BB23A9F3BD8932BAC226E34EF4D7426537970FD5967675311C23F3CB0EE5E2"
+    },
+    "espadas_espadas_6": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "AAB1C2037F0A773222623A74B1773F0033630DBB0E71936E0D70CE1412FB70C9",
+      "hash_after": "AAB1C2037F0A773222623A74B1773F0033630DBB0E71936E0D70CE1412FB70C9"
+    },
+    "espadas_espadas_7": {
+      "status": "approved",
+      "problems": [],
+      "evidence": "baseline_hash_compare",
+      "action": "none",
+      "hash_before": "90DC3CE862DB2AD1C0D526BFA0DEC653986B6B6759D03269F1B01D8027C43B25",
+      "hash_after": "90DC3CE862DB2AD1C0D526BFA0DEC653986B6B6759D03269F1B01D8027C43B25"
+    },
+    "paus_1": {
+      "status": "approved",
+      "problems": [],
+      "notes": [
+        "wood_style_slightly_more_organic_than_4_7"
+      ],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "33917D19232EE4412DDDE438CB3D88F4C9DFC482A0DB3623A672CE127B2857B5"
+    },
+    "paus_2": {
+      "status": "approved",
+      "problems": [],
+      "notes": [
+        "wood_style_slightly_more_organic_than_4_7"
+      ],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "007594395654C0ABAB6BD67E3A286C7195344065FD1D0DA080D0EDEAC36BC764"
+    },
+    "paus_3": {
+      "status": "approved",
+      "problems": [],
+      "notes": [
+        "ribbon_present_ok_traditional",
+        "wood_style_slightly_more_organic_than_4_7"
+      ],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "CA9773B4D2EBC3D34CC9214B36A7A247424241E39BBED9719FB1D31DE566D48C"
+    },
+    "paus_4": {
+      "status": "approved",
+      "problems": [],
+      "notes": [],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "D861FD2A1C6743BA7BD78E42E51C333FDB6759B5079F7743B04AE69DD0092074"
+    },
+    "paus_5": {
+      "status": "approved",
+      "problems": [],
+      "notes": [],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "EA82FB09EB84805D4E888C3CECF22FF3C9D49E0CC2D921D259069B8DFFC3C78D"
+    },
+    "paus_6": {
+      "status": "approved",
+      "problems": [],
+      "notes": [],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "CF2FB96C3450C0FA0A597B280E1C8A662A35A0C9326A97CF58A279A1A203CA36"
+    },
+    "paus_7": {
+      "status": "approved",
+      "problems": [],
+      "notes": [
+        "regenerated_v4_for_orientation"
+      ],
+      "evidence": "import+visual_read+gallery",
+      "action": "kept_v4",
+      "hash_before": null,
+      "hash_after": "070887A95359CEDC8260AE002F1DBD75D47350B131A7AB3E6A538F70D43B8D27"
+    },
+    "paus_10": {
+      "status": "approved",
+      "problems": [],
+      "notes": [],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "585F456DB00F16C07AD9F3410D23912D57BA8A1A2D51926FCA94DFE67BA8D606"
+    },
+    "paus_11": {
+      "status": "approved",
+      "problems": [],
+      "notes": [],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "DC3588F2AF8D4A2E86988FEA721B6DABA83AD6330407AA8BB722099310271B64"
+    },
+    "paus_12": {
+      "status": "approved",
+      "problems": [],
+      "notes": [],
+      "evidence": "import+visual_read+gallery",
+      "action": "initial_generation",
+      "hash_before": null,
+      "hash_after": "4EE9D26BAC8CF6D0816757BC92932C155EE861F43FFAFEABA33639E225F57D4F"
+    }
+  },
+  "summary": {
+    "approved": 40,
+    "needs_refinement": 0
+  },
+  "human_review": [
+    "paus_1/2/3 wood texture slightly more organic than polished 4-7; acceptable as one deck but optional polish pass",
+    "SVG bastos peak coords noisy \u2014 layout primarily from reference_crops"
+  ],
+  "cycles_used": 1,
+  "refined": [
+    "paus_7"
+  ]
+}

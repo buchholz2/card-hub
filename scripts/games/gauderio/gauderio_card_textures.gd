@@ -119,8 +119,13 @@ static func _redraw_dir_for_pack() -> String:
 	return DIR_REDRAW_AI
 
 
+static func final_suit_token(suit: String) -> String:
+	## Pastas finais usam o nome do naipe do jogo (paus ≠ bastos dos crops).
+	return suit
+
+
 static func final_face_path(suit: String, rank: String) -> String:
-	var token := suit_file_token(suit)
+	var token := final_suit_token(suit)
 	return "%s%s/%s_%s.png" % [DIR_FINAL, token, token, rank_file_token(rank)]
 
 
@@ -432,6 +437,103 @@ static func validate_espadas_layouts_vs_crops() -> Dictionary:
 		"missing_crops": missing_crops,
 		"bad_counts": bad_counts,
 		"manifest_ok": manifest_ok,
+	}
+
+
+static func final_paus_filenames() -> Array[String]:
+	return [
+		"paus_1.png",
+		"paus_2.png",
+		"paus_3.png",
+		"paus_4.png",
+		"paus_5.png",
+		"paus_6.png",
+		"paus_7.png",
+		"paus_10.png",
+		"paus_11.png",
+		"paus_12.png",
+	]
+
+
+static func validate_final_paus() -> Dictionary:
+	var missing: PackedStringArray = []
+	var unexpected_89: PackedStringArray = []
+	for n in final_paus_filenames():
+		if not FileAccess.file_exists(DIR_FINAL + "paus/" + n):
+			missing.append(n)
+	for bad in ["paus_8.png", "paus_9.png"]:
+		if FileAccess.file_exists(DIR_FINAL + "paus/" + bad):
+			unexpected_89.append(bad)
+	return {
+		"ok": missing.is_empty() and unexpected_89.is_empty(),
+		"missing": missing,
+		"unexpected_89": unexpected_89,
+		"count": final_paus_filenames().size(),
+	}
+
+
+static func validate_paus_layouts_vs_crops() -> Dictionary:
+	var missing_final: PackedStringArray = []
+	var missing_crops: PackedStringArray = []
+	var bad_counts: PackedStringArray = []
+	for r in ["1", "2", "3", "4", "5", "6", "7"]:
+		var fn := "paus_%s.png" % r
+		if not FileAccess.file_exists(DIR_FINAL + "paus/" + fn):
+			missing_final.append(fn)
+		## Crops históricos usam bastos_*
+		if not FileAccess.file_exists(DIR_REF_CROPS + ("bastos_%s.png" % r)):
+			missing_crops.append("bastos_%s.png" % r)
+	var manifest_path := DIR_FINAL + "paus/source/layout_manifest.json"
+	var manifest_ok := FileAccess.file_exists(manifest_path)
+	var expected := {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7}
+	if manifest_ok:
+		var f := FileAccess.open(manifest_path, FileAccess.READ)
+		var data: Variant = JSON.parse_string(f.get_as_text())
+		f.close()
+		if typeof(data) == TYPE_DICTIONARY and data.has("pip_counts"):
+			var counts: Dictionary = data["pip_counts"]
+			for r in expected.keys():
+				if int(counts.get(r, -1)) != int(expected[r]):
+					bad_counts.append("%s!=%s" % [r, str(counts.get(r, "?"))])
+		else:
+			manifest_ok = false
+	return {
+		"ok": missing_final.is_empty() and missing_crops.is_empty() and manifest_ok and bad_counts.is_empty(),
+		"missing_final": missing_final,
+		"missing_crops": missing_crops,
+		"bad_counts": bad_counts,
+		"manifest_ok": manifest_ok,
+	}
+
+
+static func validate_final_full_deck() -> Dictionary:
+	var missing: PackedStringArray = []
+	var unexpected_89: PackedStringArray = []
+	var per_suit: Dictionary = {}
+	for suit in CardSuit.ALL:
+		var token := final_suit_token(suit)
+		var count := 0
+		for rank in CardRank.ALL:
+			var path := final_face_path(suit, rank)
+			if FileAccess.file_exists(path):
+				count += 1
+			else:
+				missing.append("%s/%s_%s.png" % [token, token, rank_file_token(rank)])
+		for bad in ["8", "9"]:
+			var bad_path := "%s%s/%s_%s.png" % [DIR_FINAL, token, token, bad]
+			if FileAccess.file_exists(bad_path):
+				unexpected_89.append("%s_%s.png" % [token, bad])
+		per_suit[token] = count
+	var ok := missing.is_empty() and unexpected_89.is_empty()
+	for suit in CardSuit.ALL:
+		if int(per_suit.get(final_suit_token(suit), 0)) != 10:
+			ok = false
+	return {
+		"ok": ok,
+		"missing": missing,
+		"unexpected_89": unexpected_89,
+		"per_suit": per_suit,
+		"total": 40 - missing.size(),
 	}
 
 

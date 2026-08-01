@@ -98,9 +98,9 @@ func test_fallback_for_other_suits() -> void:
 	assert_true(GauderioCardTextures.get_face(CardSuit.ESPADAS, CardRank.V1) != null)
 	assert_true(GauderioCardTextures.get_face(CardSuit.ESPADAS, CardRank.V7) != null)
 	assert_true(GauderioCardTextures.get_face(CardSuit.ESPADAS, CardRank.SOTA) != null)
-	## Paus ainda sem naipe final completo -> fallback procedural
-	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V2) == null)
-	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V3) == null)
+	## Paus agora com naipe final completo
+	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V2) != null)
+	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V3) != null)
 	assert_true(GauderioCardTextures.prefers_neutral_procedural())
 
 

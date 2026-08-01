@@ -56,8 +56,8 @@ func test_six_redraw_ai_pilots_exist() -> void:
 
 func test_fallback_still_works_for_non_pilot() -> void:
 	GauderioCardTextures.clear_cache()
-	## Paus 2 ainda sem arte final/piloto → fallback procedural
-	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V2) == null)
+	## Paus 2 agora tem arte final; fallback procedural permanece disponível via prefers_neutral
+	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V2) != null)
 	assert_true(GauderioCardTextures.prefers_neutral_procedural())
 
 
@@ -78,15 +78,15 @@ func test_art_swap_does_not_change_data_or_strength() -> void:
 
 
 func test_mixed_pilot_and_fallback_loads() -> void:
-	## Mistura: piloto/final com sprite + naipe incompleto sem sprite (fallback).
+	## Pacote final_mixed: os quatro naipes finais carregam; fallback procedural permanece disponível.
 	GauderioCardTextures.apply_match_redraw_preview()
 	GauderioCardTextures.clear_cache()
 	var pilot := GauderioCardTextures.get_face(CardSuit.ESPADAS, CardRank.V1)
-	var missing := GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V4)
+	var paus := GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V4)
 	assert_true(pilot != null)
-	assert_true(missing == null)
+	assert_true(paus != null)
 	assert_true(GauderioCardTextures.prefers_neutral_procedural())
-	## Match ainda distribui 3 cartas com arte misturada
+	## Match ainda distribui 3 cartas com arte completa
 	var m := GauderioMatch.new()
 	m.start_match(GauderioSeats.FORMAT_1V1, 12, 17)
 	assert_eq(m.get_hand(GauderioSeats.SEAT_SOUTH).size(), 3)

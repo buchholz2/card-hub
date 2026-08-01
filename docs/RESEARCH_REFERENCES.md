@@ -21,8 +21,8 @@ Usado **apenas** como referência visual geral (clareza, densidade ilustrativa).
 
 ## Layout SVG → redesenhos futuros
 
-Para cada carta Gaudério (exceto 8/9): ler coords em `references/spanish_svg_layout/layout_manifest.json` (`nx`/`ny`/`nw`/`nh`/`rot_deg`) como guia invisível; regenerar a carta **inteira** por IA no estilo CardHub. Não copiar nem colar o SVG.
+Para cada carta Gaudério (exceto 8/9): coords em `references/spanish_svg_layout/layout_manifest.json` como guia invisível quando confiáveis; para **bastos/paus** preferir `reference_crops/bastos_*` (picos SVG ruidosos). Regenerar carta **inteira** por IA no estilo CardHub. Não copiar nem colar o SVG.
 
 ## Decisão artística CardHub
 
-Arte procedural própria em `GauderioCardArt` + `CardArt` (piloto). Finais em `assets/cards/gauderio/final/` (Ouros/Copas/Espadas).
+Baralho final 40/40 em `assets/cards/gauderio/final/{ouros,copas,espadas,paus}/`.
