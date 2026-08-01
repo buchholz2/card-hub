@@ -32,10 +32,14 @@ Commit base: `eeb42c0`
 - Touch targets ~48px a validar em todos os botões
 - Alto contraste e escala de interface já no SettingsManager
 
-## Próximos focos
+## Controles (pós-polimento)
 
-1. Tokens + variantes de botão
-2. Menu com modos bloqueados claros
-3. Mesa com placar compacto e marcadores de rodada
-4. Pausa + confirmações
-5. SFX + buses
+InputMap adicionado: `pause`, `select_card_left/right`, `play_selected_card`, `request_truco`, `hide_card`.
+Escape/B abre pausa na mesa. Foco inicial no Continuar / Aceitar.
+
+## Acessibilidade
+
+- Reduzir movimento encurta tweens via SettingsFacade
+- Vibração no-op seguro no desktop
+- Touch mínimo 48×48 nos botões temáticos
+- Alto contraste preservado no tema
