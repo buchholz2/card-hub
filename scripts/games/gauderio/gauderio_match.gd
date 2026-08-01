@@ -238,6 +238,10 @@ func set_bot_thinking(on: bool) -> void:
 		_set_state(GauderioState.Value.WAITING_FOR_PLAY)
 
 
+func is_bot_thinking() -> bool:
+	return state == GauderioState.Value.BOT_THINKING
+
+
 func _on_truco_requested(from_seat: int, to_stake: int) -> void:
 	truco_prompt.emit(from_seat, to_stake, truco.raise_label(to_stake))
 

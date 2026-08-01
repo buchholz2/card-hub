@@ -56,6 +56,8 @@ func _build_content() -> void:
 
 	_heading("Em breve")
 	_paragraph("Envido e Flor serão adicionados em uma etapa futura.")
+	_paragraph("2 contra 2 e jogo online estão em desenvolvimento.")
+	_paragraph("O Modo Descarte permanece como modo adicional futuro (não faz parte das regras atuais).")
 
 
 func _heading(text: String) -> void:
