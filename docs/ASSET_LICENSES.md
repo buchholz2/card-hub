@@ -38,14 +38,32 @@
 
 Ver também `docs/CARD_ASSET_RESEARCH.md` e `docs/CARD_ART_RESEARCH_V2.md`.
 
-## Arte piloto V2 (2026-07-31)
+## Arte piloto V2 (2026-07-31) — rejeitada
 
 | Item | Detalhe |
 | --- | --- |
 | Pasta | `assets/cards/gauderio/pilot_v2/{a,b,c}/` |
 | Licença | Original CardHub (`pilot_v2/LICENSE.txt`) |
-| Padrão | Estilo **B** |
-| Status | Tatú **não** é mais o visual principal |
+| Padrão | Nenhum (rejeitado) — só galeria |
+| Status | Arquivo preservado |
+
+## Redesenho cartoon V1 (2026-07-31) — REJEITADO
+
+| Item | Detalhe |
+| --- | --- |
+| Pasta | `assets/cards/gauderio/redraw_v1/` |
+| Motivo | Simplificado demais / cara de ícone |
+| Status | Arquivo preservado; **não** usar na partida |
+
+## Redesenho IA (2026-07-31) — preview
+
+| Item | Detalhe |
+| --- | --- |
+| Referência estrutural | `references/spanish_deck_sheet/` + `reference_crops/` |
+| Piloto jogável | `assets/cards/gauderio/redraw_ai/` (6 + verso) |
+| Pipeline | IA de imagem (Cursor GenerateImage) + `tools/import_redraw_ai.py` |
+| Licença | Arte gerada para CardHub (`redraw_ai/LICENSE.txt`) |
+| Status | Preview temporário na mesa + fallback neutro |
 
 ## Política
 

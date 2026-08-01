@@ -1,7 +1,7 @@
 extends Control
 
-## Galeria de aprovação V2 — três direções originais CardHub (A/B/C).
-## Teclas 1/2/3 escolhem o estilo da partida (dev). Tatú só na coluna de referência opcional.
+## Galeria de desenvolvimento — arquivo piloto V2 (A/B/C) REJEITADO.
+## Não altera o visual da partida. Partida real = 3 cartas + arte neutra.
 
 const CARD_SCENE: PackedScene = preload("res://scenes/Card.tscn")
 
@@ -19,44 +19,63 @@ const PILOTS: Array = [
 @onready var _back: Button = $Margin/VBox/BackButton
 @onready var _fx_host: Control = $FxHost
 
+var _focus_style: String = "a"
+
 
 func _ready() -> void:
 	move_child(_fx_host, get_child_count() - 1)
 	CardHubTheme.apply_title_label(_title, 24)
-	_title.text = "Arte piloto V2 — escolha A / B / C"
+	_title.text = "Arquivo piloto V2 (rejeitado) — só desenvolvimento"
 	CardHubTheme.apply_body_label(_hint, true)
-	_hint.text = "Dev: 1=Tradicional · 2=Gaudério premium · 3=Moderna. Padrão do jogo: B."
+	_hint.text = (
+		"A/B/C não foram adotados. Teclas 1/2/3 só destacam a linha nesta tela. "
+		+ "Partida real: 3 cartas + visual neutro. Isto NÃO é uma mão de partida."
+	)
 	CardHubTheme.apply_primary_button(_back)
-	_back.pressed.connect(func(): SceneNav.go_menu(get_tree()))
-	GauderioCardTextures.use_sprites = true
-	GauderioCardTextures.art_pack = "pilot_v2"
+	_back.pressed.connect(_on_back)
+	## Galeria liga sprites piloto só aqui; ao sair restaura neutro.
+	GauderioCardTextures.apply_gallery_pilot()
 	_build()
+
+
+func _exit_tree() -> void:
+	GauderioCardTextures.apply_match_neutral()
+
+
+func _on_back() -> void:
+	GauderioCardTextures.apply_match_neutral()
+	SceneNav.go_menu(get_tree())
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		SceneNav.go_menu(get_tree())
+		_on_back()
 		accept_event()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_1:
-				_set_style("a", "Estilo A — Tradicional elegante")
+				_focus_style = "a"
+				_hint.text = "Foco: arquivo A — Tradicional (rejeitado). Não altera a partida."
+				_build()
 			KEY_2:
-				_set_style("b", "Estilo B — Gaudério premium")
+				_focus_style = "b"
+				_hint.text = "Foco: arquivo B — Gaudério premium (rejeitado). Não altera a partida."
+				_build()
 			KEY_3:
-				_set_style("c", "Estilo C — Moderna limpa")
-
-
-func _set_style(style: String, label: String) -> void:
-	GauderioCardTextures.set_pilot_style(style)
-	_hint.text = label + "  (aplicado à partida)"
-	_build()
+				_focus_style = "c"
+				_hint.text = "Foco: arquivo C — Moderna (rejeitado). Não altera a partida."
+				_build()
 
 
 func _build() -> void:
 	for c in _rows.get_children():
 		c.queue_free()
+	var banner := Label.new()
+	banner.text = "AMOSTRAS DE ARQUIVO · não é mão · partida = 3 cartas"
+	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	CardHubTheme.apply_body_label(banner, true)
+	_rows.add_child(banner)
 	for style in ["a", "b", "c"]:
 		_add_style_row(style)
 
@@ -64,30 +83,57 @@ func _build() -> void:
 func _add_style_row(style: String) -> void:
 	var box := VBoxContainer.new()
 	var names := {
-		"a": "A — Tradicional elegante",
-		"b": "B — Gaudério premium (padrão)",
-		"c": "C — Moderna limpa",
+		"a": "A — Tradicional (arquivo · rejeitado)",
+		"b": "B — Gaudério premium (arquivo · rejeitado)",
+		"c": "C — Moderna (arquivo · rejeitado)",
 	}
 	var lbl := Label.new()
 	lbl.text = names.get(style, style)
+	if style == _focus_style:
+		lbl.text = "▶ " + lbl.text
 	CardHubTheme.apply_title_label(lbl, 18)
 	box.add_child(lbl)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	## Grade de amostras isoladas (rótulo por carta) — evita parecer mão de 5.
+	var grid := HBoxContainer.new()
+	grid.add_theme_constant_override("separation", 14)
+	grid.alignment = BoxContainer.ALIGNMENT_CENTER
 	var prev := GauderioCardTextures.pilot_style
 	GauderioCardTextures.pilot_style = style
 	GauderioCardTextures.clear_cache()
 	for p in PILOTS:
-		row.add_child(_make_card(p[0], p[1], Vector2(86, 132)))
-	row.add_child(_make_back(Vector2(86, 132)))
+		grid.add_child(_make_sample(p[0], p[1], Vector2(72, 110)))
+	grid.add_child(_make_back_sample(Vector2(72, 110)))
 	GauderioCardTextures.pilot_style = prev
 	GauderioCardTextures.clear_cache()
-	box.add_child(row)
+	box.add_child(grid)
 	_rows.add_child(box)
 	var sep := Control.new()
 	sep.custom_minimum_size = Vector2(0, 10)
 	_rows.add_child(sep)
+
+
+func _make_sample(suit: String, rank: String, sz: Vector2) -> Control:
+	var wrap := VBoxContainer.new()
+	wrap.alignment = BoxContainer.ALIGNMENT_CENTER
+	var cap := Label.new()
+	cap.text = "%s %s" % [GauderioLabels.face_number(rank), suit.substr(0, 1).to_upper()]
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	CardHubTheme.apply_body_label(cap, true)
+	wrap.add_child(cap)
+	wrap.add_child(_make_card(suit, rank, sz))
+	return wrap
+
+
+func _make_back_sample(sz: Vector2) -> Control:
+	var wrap := VBoxContainer.new()
+	wrap.alignment = BoxContainer.ALIGNMENT_CENTER
+	var cap := Label.new()
+	cap.text = "verso"
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	CardHubTheme.apply_body_label(cap, true)
+	wrap.add_child(cap)
+	wrap.add_child(_make_back(sz))
+	return wrap
 
 
 func _make_card(suit: String, rank: String, sz: Vector2) -> CardView:

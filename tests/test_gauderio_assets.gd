@@ -25,9 +25,7 @@ func teardown() -> void:
 	if store != null and FileAccess.file_exists(store.get_settings_path()):
 		DirAccess.remove_absolute(store.get_settings_path())
 	SettingsFacade.clear_test_override()
-	GauderioCardTextures.use_sprites = true
-	GauderioCardTextures.art_pack = "pilot_v2"
-	GauderioCardTextures.set_pilot_style("b")
+	GauderioCardTextures.apply_match_neutral()
 	GauderioCardTextures.clear_cache()
 
 

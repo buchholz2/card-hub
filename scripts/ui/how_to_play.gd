@@ -82,7 +82,6 @@ func _manilha_row(suit: String, rank: String, desc: String) -> void:
 	data.setup(suit, rank)
 	data.special_type = CardSpecial.NONE
 	card.gauderio_style = true
-	card.art_style_override = GauderioArtConfig.match_style
 	card.apply_data(data)
 	card.show_face()
 	card.interactable = false

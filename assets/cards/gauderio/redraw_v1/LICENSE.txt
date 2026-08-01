@@ -1,0 +1,10 @@
+# CardHub redraw_v1 — arte original (piloto)
+
+As imagens em `assets/cards/gauderio/redraw_v1/` são arte original
+do projeto CardHub (cartoon ilustrado).
+
+A folha em `references/spanish_deck_sheet/` e os recortes em
+`assets/cards/reference_crops/` são apenas referência estrutural
+e **não** fazem parte do visual jogável.
+
+Não redistribuir a arte da folha de referência como asset de jogo.

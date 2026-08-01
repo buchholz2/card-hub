@@ -10,6 +10,7 @@ const DESCARTE_BOARD := GAME_BOARD
 ## Truco Gaudério (modo principal)
 const GAUDERIO_BOARD := "res://scenes/games/gauderio/GauderioBoard.tscn"
 const GAUDERIO_PILOT := "res://scenes/games/gauderio/PilotGallery.tscn"
+const GAUDERIO_ART_TEMPLATE := "res://scenes/games/gauderio/CardArtTemplate.tscn"
 const SETTINGS := "res://scenes/Settings.tscn"
 const HOW_TO_PLAY := "res://scenes/HowToPlay.tscn"
 const CREDITS := "res://scenes/Credits.tscn"

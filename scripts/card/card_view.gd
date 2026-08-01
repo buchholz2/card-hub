@@ -184,6 +184,8 @@ func _apply_face() -> void:
 			## Sprite já traz o papel; painel só para estados (borda)
 			stylebox.bg_color = Color(0, 0, 0, 0)
 			stylebox.set_border_width_all(0)
+		elif gauderio_style and GauderioCardTextures.prefers_neutral_procedural():
+			stylebox.bg_color = GauderioNeutralArt.paper()
 		elif gauderio_style:
 			stylebox.bg_color = GauderioCardArt.face_paper(resolved_art_style())
 		_panel.add_theme_stylebox_override("panel", stylebox)
@@ -268,7 +270,10 @@ func _refresh_visual_state() -> void:
 	if data != null:
 		accent = CardHubTheme.suit_color(data.suit)
 		if gauderio_style and not _using_face_sprite:
-			accent = GauderioCardArt.ink_for(data.suit, resolved_art_style())
+			if GauderioCardTextures.prefers_neutral_procedural():
+				accent = GauderioNeutralArt.ink(data.suit)
+			else:
+				accent = GauderioCardArt.ink_for(data.suit, resolved_art_style())
 
 	var state := _resolve_state()
 	var face_sb := CardHubTheme.make_card_face_style(state, accent)
@@ -281,6 +286,8 @@ func _refresh_visual_state() -> void:
 		if data != null and GauderioStrength.is_manilha(data):
 			face_sb.border_color = CardHubTheme.AGED_GOLD
 			face_sb.set_border_width_all(maxi(face_sb.get_border_width(SIDE_LEFT), 2))
+	elif gauderio_style and GauderioCardTextures.prefers_neutral_procedural():
+		face_sb.bg_color = GauderioNeutralArt.paper()
 	elif gauderio_style:
 		face_sb.bg_color = GauderioCardArt.face_paper(resolved_art_style())
 	_panel.add_theme_stylebox_override("panel", face_sb)
@@ -317,7 +324,15 @@ func _on_corner_suit_draw(node: Control) -> void:
 	var color := CardHubTheme.suit_color(data.suit)
 	if visual_state == CardHubTheme.CardVisualState.BLOCKED:
 		color = CardHubTheme.STATE_BLOCKED
-	if gauderio_style:
+	if gauderio_style and GauderioCardTextures.prefers_neutral_procedural():
+		CardArt.draw_suit(
+			node,
+			data.suit,
+			node.size * 0.5,
+			minf(node.size.x, node.size.y) * 0.85,
+			GauderioNeutralArt.ink(data.suit)
+		)
+	elif gauderio_style:
 		GauderioCardArt.draw_corner_suit(
 			node,
 			data.suit,
@@ -337,6 +352,13 @@ func _on_center_art_draw() -> void:
 		color = CardHubTheme.STATE_BLOCKED
 	var s := minf(_center_art.size.x, _center_art.size.y) * 0.9
 	var c := _center_art.size * 0.5
+	if gauderio_style and GauderioCardTextures.prefers_neutral_procedural():
+		GauderioNeutralArt.draw_face(
+			_center_art,
+			data,
+			Rect2(Vector2.ZERO, _center_art.size)
+		)
+		return
 	if gauderio_style:
 		GauderioCardArt.draw_face(
 			_center_art,
@@ -355,7 +377,9 @@ func _on_center_art_draw() -> void:
 func _on_back_draw() -> void:
 	if face_up or _back_root == null or _using_back_sprite:
 		return
-	if gauderio_style:
+	if gauderio_style and GauderioCardTextures.prefers_neutral_procedural():
+		GauderioNeutralArt.draw_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))
+	elif gauderio_style:
 		GauderioCardArt.draw_back(_back_root, Rect2(Vector2.ZERO, _back_root.size), resolved_art_style())
 	else:
 		CardArt.draw_card_back(_back_root, Rect2(Vector2.ZERO, _back_root.size))

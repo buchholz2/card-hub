@@ -1,0 +1,11 @@
+# CardHub redraw_ai — piloto com IA de imagem
+
+As faces em `assets/cards/gauderio/redraw_ai/` são arte gerada por IA
+de imagem a partir dos recortes de referência, com briefing próprio do
+CardHub (não são cópia literal da folha original).
+
+- Fonte bruta: `redraw_ai/raw/`
+- Versão de jogo: PNG 280×430 normalizados por `tools/import_redraw_ai.py`
+- Recortes de referência: `assets/cards/reference_crops/` (não jogáveis)
+
+`redraw_v1/` permanece no disco como tentativa rejeitada (desenho programático).

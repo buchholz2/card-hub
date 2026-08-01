@@ -38,4 +38,5 @@ Godot **4.7.1** / GDScript — CARDHUB para mobile e Steam.
 
 - Sem multiplayer / Envido / Flor / 2v2 jogável.
 - Modo Descarte não listado como principal.
-- Arte piloto (6 cartas), não 40 finais.
+- Visual de partida: neutro temporário; piloto A/B/C rejeitado (só galeria).
+- 12 figuras finais ainda não produzidas (ver `docs/CARD_ART_DIRECTION.md`).

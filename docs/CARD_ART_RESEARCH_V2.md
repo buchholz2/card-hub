@@ -95,6 +95,6 @@ Cartas Tatú (foto/scan) **rejeitadas** como apresentação principal.
 ## Conclusão
 
 Não há asset externo **ao mesmo tempo** limpo, espanhol, 40 cartas e licença não-viral aceitável.  
-**Direção escolhida:** redesenho original CardHub (piloto ilustrado) em três opções A/B/C.  
-**Padrão do jogo:** Estilo **B — Gaudério premium**.  
+**Direção piloto A/B/C:** produzida e **rejeitada pelo usuário** (inconsistência de traço, cara de IA, molduras pesadas).  
+**Status atual:** nenhum estilo adotado; partida com visual neutro; ver `docs/CARD_ART_DIRECTION.md`.  
 Tatú permanece no disco só como legado/fallback técnico, **não** como visual principal.

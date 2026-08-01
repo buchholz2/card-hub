@@ -1,9 +1,46 @@
 # Development Log — CardHub
 
+## 2026-07-31 — 7 de Ouros FINAL (B limpo)
+
+- Base: opção B (composição/moedas); sem arabescos de fundo.
+- Moldura alinhada às outras 5 piloto; só `ouros_7.png` alterado.
+- Screenshots: `docs/screenshots/alpha/gauderio/redraw_ai_pilot/final_7oros/`.
+
+## 2026-07-31 — Refine 7 de Ouros (redraw_ai)
+
+- 3 variações IA (A/B/C); **C** aplicada no pacote ativo.
+- Outras 5 cartas + verso: hashes inalterados.
+- Screenshots: `docs/screenshots/alpha/gauderio/redraw_ai_pilot/refine_7oros/`.
+
+## 2026-07-31 — Piloto redraw_ai (IA de imagem)
+
+- `redraw_v1` rejeitado (simplificado demais).
+- 6 cartas + verso gerados com IA de imagem + refs dos recortes.
+- Pacote `assets/cards/gauderio/redraw_ai/` + screenshots `redraw_ai_pilot/`.
+- Preview na mesa; fallback neutro nas demais.
+- Suite `gauderio_redraw` atualizada.
+
+## 2026-07-31 — Redesenho cartoon (folha de referência)
+
+- Folha em `references/spanish_deck_sheet/` (estrutura only).
+- 40 recortes em `assets/cards/reference_crops/`.
+- 6 cartas piloto `redraw_v1` (cartoon original CardHub).
+- Preview na mesa; fallback neutro nas demais.
+- Screenshots: `docs/screenshots/alpha/gauderio/redraw_pilot/`.
+- Suite `gauderio_redraw`.
+
+## 2026-07-31 — Direção de arte: A/B/C rejeitados
+
+- Nenhum estilo piloto adotado; B removido do padrão da partida.
+- Partida: `GauderioNeutralArt` (marfim limpo, moldura fina).
+- Piloto V2 só na galeria de desenvolvimento (amostras rotuladas, não mão).
+- Template vazio: `CardArtTemplate.tscn` + `docs/CARD_ART_DIRECTION.md`.
+- Distribuição real permanece 3 cartas.
+
 ## 2026-07-31 — Arte piloto V2 (Tatú rejeitada visualmente)
 
 - Pesquisa V2 em `docs/CARD_ART_RESEARCH_V2.md` — redesenho original.
-- Pacote `pilot_v2` estilos A/B/C; padrão **B**; Tatú fora do padrão.
+- Pacote `pilot_v2` estilos A/B/C; **depois rejeitados** (ver CARD_ART_DIRECTION).
 - Suite `gauderio_art_v2`.
 
 ## 2026-07-31 — Assets Tatú CC0 + adaptação CardHub
