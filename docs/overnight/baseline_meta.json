@@ -1,0 +1,11 @@
+{
+  "commit": "27fd516e2c83e4ca82d1ec70fb6308105c503e2f",
+  "tests": {
+    "total": 136,
+    "passed": 136,
+    "failed": 0
+  },
+  "game": "live_menu_ok",
+  "hashes_file": "docs/overnight/baseline_hashes.json",
+  "card_count": 30
+}
