@@ -23,7 +23,7 @@ const CARD_SCENE: PackedScene = preload("res://scenes/Card.tscn")
 @onready var _vbox: VBoxContainer = $Overlay/Margin/VBox
 
 var _manager: GameManager = GameManager.new()
-var _audio: AudioManager = AudioManager.new()
+var _audio: Node
 var _feedback_label: Label
 var _pass_button: Button
 var _suit_dimmer: ColorRect
@@ -37,7 +37,10 @@ var _seed_override: int = -1
 
 
 func _ready() -> void:
-	add_child(_audio)
+	_audio = get_tree().root.get_node_or_null("/root/AudioManager")
+	if _audio == null:
+		_audio = load("res://scripts/audio/audio_manager.gd").new()
+		add_child(_audio)
 	_apply_board_theme()
 	_build_extra_ui()
 	_connect_manager()
