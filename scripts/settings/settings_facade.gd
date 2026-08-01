@@ -40,7 +40,7 @@ static func clear_test_override() -> void:
 
 
 static func get_tween_duration(base_seconds: float) -> float:
-	return S().get_tween_duration(base_seconds)
+	return float(S().get_tween_duration(base_seconds))
 
 
 static func get_bot_think_range() -> Vector2:
