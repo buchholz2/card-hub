@@ -1,5 +1,90 @@
 # Development Log — CardHub
 
+## 2026-08-01 — Referência técnica SVG (layout only)
+
+- Upstream: `gjenkins20/spanish-playing-cards-svg` (CC BY-SA 3.0) — clone só pesquisa, gitignored.
+- Extração: `tools/extract_spanish_svg_layout_v2.py` → 40 cartas Gaudério (1–7, 10–12), ranks 8/9 ignorados.
+- Saídas: `references/spanish_svg_layout/layout_manifest.json` + `guides/` (esquemas; não arte de jogo).
+- Classificação: referência técnica de composição; nenhum asset no produto final.
+- Docs: `RESEARCH_REFERENCES.md`, `ASSET_LICENSES.md`.
+
+## 2026-08-01 — Copas 6/7 style fix (cálice aprovado)
+
+- Regeneradas do zero: `copas_6`, `copas_7` com estilo de `copas_5`/`copas_4`.
+- Layout das `reference_crops`; sem modelo simplificado.
+- Ouros 3 e demais 28 cartas preservadas (SHA-256).
+- Screenshots: `docs/screenshots/alpha/gauderio/copas_6_7_style_fix/`.
+
+## 2026-08-01 — Layout fix pontual (Copas 6/7, Ouros 3)
+
+- Regeneradas do zero via IA: `copas_6`, `copas_7`, `ouros_3`.
+- Demais 27 cartas de Ouros/Copas/Espadas preservadas (SHA-256).
+- Coordenadas de `reference_crops` + guias em `layout_fix_guides/`.
+- Screenshots: `docs/screenshots/alpha/gauderio/layout_fix_final/`.
+- Suite `gauderio_layout_fix`.
+
+## 2026-08-01 — Full regen IA (Ouros/Copas/Espadas)
+
+- Cartas **inteiras geradas do zero** via IA (GenerateImage); `reference_crops` só para layout.
+- Sem colagem/recorte/patch de símbolos; arte nova por carta.
+- Índices limpos (só número TL + invertido BR).
+- Raw: `assets/cards/gauderio/full_regen_raw/`; import `tools/import_full_regen.py`.
+- Screenshots: `docs/screenshots/alpha/gauderio/full_regen_review/`.
+- Bastos/Paus ainda não.
+
+## 2026-08-01 — Regeneração com template de índice limpo
+
+- Abordagem de cortar/remendar índices **rejeitada**; cartas regeneradas do template.
+- Numéricas: blank + masters + layouts; 7 de Ouros: mesma composição de moedas no blank.
+- Figuras/ás: arte remontada no blank sem transferir o pipzinho; só número nos cantos.
+- Ouros, Copas e Espadas; Bastos/Paus ainda não.
+- Screenshots: `docs/screenshots/alpha/gauderio/index_regenerated/`.
+
+## 2026-08-01 — Correção limpa dos índices (sem remendos)
+
+- Remoção LOCAL do pipzinho a partir de `_index_before` (arte intacta).
+- Preenchimento com marfim amostrado da carta + remoção de restos soltos.
+- Sem retângulos/inpaint borrado; corpo da carta inalterado (`body_ok`).
+- Screenshots: `docs/screenshots/alpha/gauderio/index_cleanup_fix/`.
+
+## 2026-08-01 — Limpeza de índices (sem pipzinho)
+
+- Removido o símbolo pequeno de naipe abaixo do número nos cantos.
+- Índices: só número TL + número invertido BR.
+- Aplicado a Ouros, Copas e Espadas; regra nos scripts de build para Bastos/Paus.
+- `redraw_ai/ouros_7.png` sincronizado com o final limpo (teste MD5).
+- Screenshots: `docs/screenshots/alpha/gauderio/index_cleanup/`.
+
+## 2026-07-31 — Naipe final de Espadas
+
+- 10 cartas em `assets/cards/gauderio/final/espadas/`.
+- 1: ás especial (IA, composição do original); 2–7: espada master + layouts/orientações das `reference_crops`.
+- 10–12: figuras IA alinhadas a Ouros/Copas.
+- Ouros e Copas intactos.
+- Suite `gauderio_espadas`; screenshots em `final_deck/espadas/`.
+
+## 2026-07-31 — Correção de layout Copas 1–7
+
+- Layouts inventados (ex.: 3 vertical, 7 em 3-1-3) substituídos pelas posições das `reference_crops`.
+- Figuras 10–12 inalteradas; Ouros intacto.
+- Screenshots: `docs/screenshots/alpha/gauderio/final_deck/copas_fix_layout/`.
+
+## 2026-07-31 — Naipe final de Copas
+
+- 10 cartas em `assets/cards/gauderio/final/copas/`.
+- 1–7: composição com cálice master; 10–12: IA alinhada a Ouros.
+- Ouros intacto (incluindo 7 aprovado).
+- Preview `final_mixed`; Espadas/Bastos = piloto/fallback.
+- Suite `gauderio_copas`; screenshots em `final_deck/copas/`.
+
+## 2026-07-31 — Naipe final de Ouros
+
+- 10 cartas em `assets/cards/gauderio/final/ouros/`.
+- 7 preservado (mesmo MD5 do piloto aprovado).
+- 1–6: composição com moeda master; 10–12: IA + refs piloto.
+- Preview `final_mixed` na mesa; outros naipes = piloto/fallback.
+- Suite `gauderio_ouros`.
+
 ## 2026-07-31 — 7 de Ouros FINAL (B limpo)
 
 - Base: opção B (composição/moedas); sem arabescos de fundo.

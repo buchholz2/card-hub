@@ -1,3 +1,11 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+__pycache__/
+*.pyc
+
+# Research clone (CC BY-SA 3.0) — never ship / never import into Godot
+references/spanish_svg_layout/upstream_spanish-playing-cards-svg/
+# Debug rasters from layout extraction (regenerable)
+references/spanish_svg_layout/point_clouds/

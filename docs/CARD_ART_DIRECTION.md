@@ -1,8 +1,7 @@
 # Direção de arte — baralho Truco Gaudério
 
-**Status (2026-07-31):** piloto **redraw_ai** (IA de imagem) em preview na mesa.  
-`redraw_v1` (formas programáticas) **rejeitado**. A/B/C rejeitados.  
-Folha espanhola = referência estrutural/visual; recortes em `reference_crops/`.
+**Status:** naipe **Ouros** completo em `final/ouros/` (7 preservado).  
+Piloto aprovado = direção; demais naipes ainda piloto/fallback.
 
 ## Decisão atual
 

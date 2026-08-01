@@ -43,7 +43,7 @@ func test_forty_reference_crops_exist() -> void:
 func test_six_redraw_ai_pilots_exist() -> void:
 	var report := GauderioCardTextures.validate_redraw_pilots()
 	assert_true(report["ok"], "missing: %s" % str(report["missing"]))
-	assert_eq(GauderioCardTextures.art_pack, "redraw_ai")
+	assert_eq(GauderioCardTextures.art_pack, "final_mixed")
 	GauderioCardTextures.clear_cache()
 	assert_true(GauderioCardTextures.get_face(CardSuit.ESPADAS, CardRank.V1) != null)
 	assert_true(GauderioCardTextures.get_face(CardSuit.OUROS, CardRank.V7) != null)
@@ -56,7 +56,8 @@ func test_six_redraw_ai_pilots_exist() -> void:
 
 func test_fallback_still_works_for_non_pilot() -> void:
 	GauderioCardTextures.clear_cache()
-	assert_true(GauderioCardTextures.get_face(CardSuit.COPAS, CardRank.V2) == null)
+	## Paus 2 ainda sem arte final/piloto → fallback procedural
+	assert_true(GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V2) == null)
 	assert_true(GauderioCardTextures.prefers_neutral_procedural())
 
 
@@ -77,11 +78,11 @@ func test_art_swap_does_not_change_data_or_strength() -> void:
 
 
 func test_mixed_pilot_and_fallback_loads() -> void:
-	## Mistura: piloto com sprite + não-piloto sem sprite (fallback).
+	## Mistura: piloto/final com sprite + naipe incompleto sem sprite (fallback).
 	GauderioCardTextures.apply_match_redraw_preview()
 	GauderioCardTextures.clear_cache()
 	var pilot := GauderioCardTextures.get_face(CardSuit.ESPADAS, CardRank.V1)
-	var missing := GauderioCardTextures.get_face(CardSuit.COPAS, CardRank.V4)
+	var missing := GauderioCardTextures.get_face(CardSuit.PAUS, CardRank.V4)
 	assert_true(pilot != null)
 	assert_true(missing == null)
 	assert_true(GauderioCardTextures.prefers_neutral_procedural())

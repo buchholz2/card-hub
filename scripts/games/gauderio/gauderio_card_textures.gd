@@ -9,6 +9,7 @@ extends RefCounted
 ## Tatú: legado — NÃO é o visual padrão.
 
 const DIR_PILOT := "res://assets/cards/gauderio/pilot_v2/"
+const DIR_FINAL := "res://assets/cards/gauderio/final/"
 const DIR_REDRAW_AI := "res://assets/cards/gauderio/redraw_ai/"
 const DIR_REDRAW := DIR_REDRAW_AI ## alias do pacote de preview ativo
 const DIR_REDRAW_V1_REJECTED := "res://assets/cards/gauderio/redraw_v1/"
@@ -45,7 +46,12 @@ static func is_match_neutral() -> bool:
 
 static func prefers_neutral_procedural() -> bool:
 	## Visual de fallback limpo quando não há sprite do pacote parcial.
-	return is_match_neutral() or art_pack == "redraw_ai" or art_pack == "redraw_v1"
+	return (
+		is_match_neutral()
+		or art_pack == "redraw_ai"
+		or art_pack == "redraw_v1"
+		or art_pack == "final_mixed"
+	)
 
 
 static func apply_match_neutral() -> void:
@@ -55,9 +61,9 @@ static func apply_match_neutral() -> void:
 
 
 static func apply_match_redraw_preview() -> void:
-	## Preview temporário: 6 cartas IA + fallback neutro no resto.
+	## Preview: naipe final (Ouros) + piloto IA + fallback neutro.
 	use_sprites = true
-	art_pack = "redraw_ai"
+	art_pack = "final_mixed"
 	clear_cache()
 
 
@@ -113,7 +119,27 @@ static func _redraw_dir_for_pack() -> String:
 	return DIR_REDRAW_AI
 
 
+static func final_face_path(suit: String, rank: String) -> String:
+	var token := suit_file_token(suit)
+	return "%s%s/%s_%s.png" % [DIR_FINAL, token, token, rank_file_token(rank)]
+
+
 static func face_path(suit: String, rank: String, adapted: bool = true) -> String:
+	## 1) Pacote final por naipe (ex.: final/ouros/)
+	var final_p := final_face_path(suit, rank)
+	if art_pack == "final_mixed" or art_pack == "redraw_ai" or art_pack == "redraw_v1":
+		if FileAccess.file_exists(final_p):
+			return final_p
+	if art_pack == "final_mixed":
+		## 2) Piloto redraw_ai
+		var pilot_name := redraw_face_filename(suit, rank)
+		var p_ai := DIR_REDRAW_AI + pilot_name
+		if FileAccess.file_exists(p_ai):
+			return p_ai
+		var alt_ai := DIR_REDRAW_AI + face_filename(suit, rank)
+		if FileAccess.file_exists(alt_ai):
+			return alt_ai
+		return final_p
 	if art_pack == "redraw_ai" or art_pack == "redraw_v1":
 		var base := _redraw_dir_for_pack()
 		var redraw_name := redraw_face_filename(suit, rank)
@@ -133,7 +159,9 @@ static func face_path(suit: String, rank: String, adapted: bool = true) -> Strin
 
 
 static func back_path(variant: int = -1) -> String:
-	if art_pack == "redraw_ai" or art_pack == "redraw_v1":
+	if art_pack == "final_mixed" or art_pack == "redraw_ai":
+		return DIR_REDRAW_AI + "back.png"
+	if art_pack == "redraw_v1":
 		return _redraw_dir_for_pack() + "back.png"
 	if art_pack == "pilot_v2":
 		return "%s%s/back.png" % [DIR_PILOT, pilot_style]
@@ -275,6 +303,136 @@ static func validate_redraw_pilots() -> Dictionary:
 		if not FileAccess.file_exists(DIR_REDRAW_AI + n):
 			missing.append(n)
 	return {"ok": missing.is_empty(), "missing": missing}
+
+
+static func final_ouros_filenames() -> Array[String]:
+	return [
+		"ouros_1.png",
+		"ouros_2.png",
+		"ouros_3.png",
+		"ouros_4.png",
+		"ouros_5.png",
+		"ouros_6.png",
+		"ouros_7.png",
+		"ouros_10.png",
+		"ouros_11.png",
+		"ouros_12.png",
+	]
+
+
+static func validate_final_ouros() -> Dictionary:
+	var missing: PackedStringArray = []
+	var unexpected_89: PackedStringArray = []
+	for n in final_ouros_filenames():
+		if not FileAccess.file_exists(DIR_FINAL + "ouros/" + n):
+			missing.append(n)
+	for bad in ["ouros_8.png", "ouros_9.png"]:
+		if FileAccess.file_exists(DIR_FINAL + "ouros/" + bad):
+			unexpected_89.append(bad)
+	return {
+		"ok": missing.is_empty() and unexpected_89.is_empty(),
+		"missing": missing,
+		"unexpected_89": unexpected_89,
+		"count": final_ouros_filenames().size(),
+	}
+
+
+static func final_copas_filenames() -> Array[String]:
+	return [
+		"copas_1.png",
+		"copas_2.png",
+		"copas_3.png",
+		"copas_4.png",
+		"copas_5.png",
+		"copas_6.png",
+		"copas_7.png",
+		"copas_10.png",
+		"copas_11.png",
+		"copas_12.png",
+	]
+
+
+static func validate_final_copas() -> Dictionary:
+	var missing: PackedStringArray = []
+	var unexpected_89: PackedStringArray = []
+	for n in final_copas_filenames():
+		if not FileAccess.file_exists(DIR_FINAL + "copas/" + n):
+			missing.append(n)
+	for bad in ["copas_8.png", "copas_9.png"]:
+		if FileAccess.file_exists(DIR_FINAL + "copas/" + bad):
+			unexpected_89.append(bad)
+	return {
+		"ok": missing.is_empty() and unexpected_89.is_empty(),
+		"missing": missing,
+		"unexpected_89": unexpected_89,
+		"count": final_copas_filenames().size(),
+	}
+
+
+static func final_espadas_filenames() -> Array[String]:
+	return [
+		"espadas_1.png",
+		"espadas_2.png",
+		"espadas_3.png",
+		"espadas_4.png",
+		"espadas_5.png",
+		"espadas_6.png",
+		"espadas_7.png",
+		"espadas_10.png",
+		"espadas_11.png",
+		"espadas_12.png",
+	]
+
+
+static func validate_final_espadas() -> Dictionary:
+	var missing: PackedStringArray = []
+	var unexpected_89: PackedStringArray = []
+	for n in final_espadas_filenames():
+		if not FileAccess.file_exists(DIR_FINAL + "espadas/" + n):
+			missing.append(n)
+	for bad in ["espadas_8.png", "espadas_9.png"]:
+		if FileAccess.file_exists(DIR_FINAL + "espadas/" + bad):
+			unexpected_89.append(bad)
+	return {
+		"ok": missing.is_empty() and unexpected_89.is_empty(),
+		"missing": missing,
+		"unexpected_89": unexpected_89,
+		"count": final_espadas_filenames().size(),
+	}
+
+
+static func validate_espadas_layouts_vs_crops() -> Dictionary:
+	## Garante 1–7 finais + reference_crops + manifesto de orientação (layout original).
+	var missing_final: PackedStringArray = []
+	var missing_crops: PackedStringArray = []
+	var bad_counts: PackedStringArray = []
+	for r in ["1", "2", "3", "4", "5", "6", "7"]:
+		var fn := "espadas_%s.png" % r
+		if not FileAccess.file_exists(DIR_FINAL + "espadas/" + fn):
+			missing_final.append(fn)
+		if not FileAccess.file_exists(DIR_REF_CROPS + fn):
+			missing_crops.append(fn)
+	var manifest_path := DIR_FINAL + "espadas/source/layout_manifest.json"
+	var manifest_ok := FileAccess.file_exists(manifest_path)
+	var expected := {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7}
+	if manifest_ok:
+		var f := FileAccess.open(manifest_path, FileAccess.READ)
+		var data: Variant = JSON.parse_string(f.get_as_text())
+		f.close()
+		if typeof(data) == TYPE_DICTIONARY and data.has("pip_counts"):
+			var counts: Dictionary = data["pip_counts"]
+			for r in expected.keys():
+				if int(counts.get(r, -1)) != int(expected[r]):
+					bad_counts.append("%s!=%s" % [r, str(counts.get(r, "?"))])
+		else:
+			manifest_ok = false
+	return {
+		"ok": missing_final.is_empty() and missing_crops.is_empty() and manifest_ok and bad_counts.is_empty(),
+		"missing_final": missing_final,
+		"missing_crops": missing_crops,
+		"bad_counts": bad_counts,
+		"manifest_ok": manifest_ok,
+	}
 
 
 static func validate_pilot_pack(style: String = "") -> Dictionary:

@@ -1,0 +1,202 @@
+{
+  "fixed": {
+    "copas_6": {
+      "count": 6,
+      "sha256": "F3261EC52E51157B0DC6C7EEE2ECFB0180EC7800BB903ACDA425B1321200899C"
+    },
+    "copas_7": {
+      "count": 7,
+      "sha256": "0E7370CBE40159696CFA6ADEE1750F79BEEC3359786F9F881DDD3EC75A243C17"
+    },
+    "ouros_3": {
+      "count": 3,
+      "sha256": "B63DDD46FE3240BCD3E003CAEDC0462455E0B2FEE1C225AF13BA42912C7BCC4C"
+    }
+  },
+  "preserve": [
+    {
+      "file": "ouros_1",
+      "sha256": "12D1F30D4B8326FB15F06B25F7699D24F71F0EDFBBC41BB3FF900F93C063E3EF"
+    },
+    {
+      "file": "ouros_2",
+      "sha256": "1D4E6F9D6BFE00045E3225AB1B2E341672F28027404D332E143226DC8E010676"
+    },
+    {
+      "file": "ouros_3",
+      "sha256": "B63DDD46FE3240BCD3E003CAEDC0462455E0B2FEE1C225AF13BA42912C7BCC4C"
+    },
+    {
+      "file": "ouros_4",
+      "sha256": "2531FA0E4BC42EA50986A8BB3D741F671C2DBEE3EAB95AFD74CB5C3E47D10484"
+    },
+    {
+      "file": "ouros_5",
+      "sha256": "1A270CD8D71DC98A8C65F6699EDC366E232C543C0DC102B271F8012226340E15"
+    },
+    {
+      "file": "ouros_6",
+      "sha256": "C16AE5C22BD60DECBAD15F8590C20EAF0791B370A6ED9FCDA1DF72B0B42B9623"
+    },
+    {
+      "file": "ouros_7",
+      "sha256": "4E3ABF27EFAC32462A3542F985DA1F218437C1D595171A71159DB5A0535326EA"
+    },
+    {
+      "file": "ouros_10",
+      "sha256": "DD66C80F31F83CFF8FFD37A5CA1C2A0D0E14942798C7F7507A5456EA8D5B0799"
+    },
+    {
+      "file": "ouros_11",
+      "sha256": "9B114C3FAC33153697021EF861C64FB53FF3316B8B50AEE9992476F2D89943FE"
+    },
+    {
+      "file": "ouros_12",
+      "sha256": "21F881AC7A202357328E5091E4EDF3F7236C9316798228689AC912DADAB6F64D"
+    },
+    {
+      "file": "copas_1",
+      "sha256": "51A073D84ADC05CBD78104B2670F41CDCC3A80453934373215F05D71B52358EF"
+    },
+    {
+      "file": "copas_2",
+      "sha256": "5748ADFEEB95D1D28F9B33A92CC269BE09D5F4671BCE428246CE43227D14A5E7"
+    },
+    {
+      "file": "copas_3",
+      "sha256": "D0891D26FF3E05171A6047B9E9C205054F66A3658A3912805EE1D2F0D8C058EC"
+    },
+    {
+      "file": "copas_4",
+      "sha256": "7C3C704CC68CB94F72853D96254FC6361549FC2E880D05621654A3D2ED53B5DC"
+    },
+    {
+      "file": "copas_5",
+      "sha256": "0A207DAF8EC05FC3D6011C2DCA36795B3E3FDF2E4DC858240F8842E565D3BBAB"
+    },
+    {
+      "file": "copas_10",
+      "sha256": "D498B7BFAD411481446A872875C26BAE91F4BCC2A4E4322B4FB0D4F4DCAF624D"
+    },
+    {
+      "file": "copas_11",
+      "sha256": "942B09869A627317E695BA6263458950BF5672052B26F7449CE4DB60F9D99303"
+    },
+    {
+      "file": "copas_12",
+      "sha256": "C665E94CC2067491FF169111721FBB84E77C538942DB34722C0A0A44F5D3D01A"
+    },
+    {
+      "file": "espadas_1",
+      "sha256": "90AC747FD2819E391724F6E16F2C2148EB288069127970A2AF1A30C29F6CFC27"
+    },
+    {
+      "file": "espadas_2",
+      "sha256": "A34288956EBC7D93659FEA09FF8012EA996AC8F3C6600E05F4033855054D7C96"
+    },
+    {
+      "file": "espadas_3",
+      "sha256": "E96D0CC7EFF7755A78874F004582F3002B6D3F10626342E7BB0F6518B44983DD"
+    },
+    {
+      "file": "espadas_4",
+      "sha256": "30043F4BF2DC812A47FD6FA71BE1989F64430CE8F84BD16B7E5AB73A091721BA"
+    },
+    {
+      "file": "espadas_5",
+      "sha256": "06BB23A9F3BD8932BAC226E34EF4D7426537970FD5967675311C23F3CB0EE5E2"
+    },
+    {
+      "file": "espadas_6",
+      "sha256": "AAB1C2037F0A773222623A74B1773F0033630DBB0E71936E0D70CE1412FB70C9"
+    },
+    {
+      "file": "espadas_7",
+      "sha256": "90DC3CE862DB2AD1C0D526BFA0DEC653986B6B6759D03269F1B01D8027C43B25"
+    },
+    {
+      "file": "espadas_10",
+      "sha256": "A8624C9A177A4D4DABC1217A99EB81C156FA933301EF926C6B897C0147C10D13"
+    },
+    {
+      "file": "espadas_11",
+      "sha256": "FA1D3A6EF9A34DD813629E2129FF1DB7B0A4E666E67C482A5BD318D8770A9DF0"
+    },
+    {
+      "file": "espadas_12",
+      "sha256": "24B8DC164CA940CE01A6D2942F6DDFB9407CAEC7E0255B2F94594B942984A744"
+    }
+  ],
+  "coords": {
+    "ouros_3": [
+      [
+        0.393,
+        0.214
+      ],
+      [
+        0.621,
+        0.49
+      ],
+      [
+        0.343,
+        0.767
+      ]
+    ],
+    "copas_6": [
+      [
+        0.275,
+        0.21
+      ],
+      [
+        0.723,
+        0.21
+      ],
+      [
+        0.271,
+        0.5
+      ],
+      [
+        0.72,
+        0.5
+      ],
+      [
+        0.265,
+        0.79
+      ],
+      [
+        0.716,
+        0.79
+      ]
+    ],
+    "copas_7": [
+      [
+        0.275,
+        0.2
+      ],
+      [
+        0.725,
+        0.2
+      ],
+      [
+        0.5,
+        0.355
+      ],
+      [
+        0.275,
+        0.51
+      ],
+      [
+        0.725,
+        0.51
+      ],
+      [
+        0.275,
+        0.78
+      ],
+      [
+        0.725,
+        0.78
+      ]
+    ]
+  }
+}

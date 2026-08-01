@@ -18,8 +18,8 @@
 
 | Recurso | Licença | Motivo |
 | --- | --- | --- |
-| spanish-playing-cards-svg (gjenkins20) | CC BY-SA 3.0 | Evitar share-alike no binário; usar só como referência |
-| Basquetteur Commons | CC BY-SA | Idem |
+| spanish-playing-cards-svg (gjenkins20) | CC BY-SA 3.0 | **Referência técnica de composição; nenhum asset incorporado ao produto final.** Só coords derivadas em `references/spanish_svg_layout/` (manifest + guias esquemáticos). SVGs: clone local gitignored; não entram no build Godot. Ranks 8/9 ignorados (Truco Gaudério). |
+| Basquetteur Commons | CC BY-SA 3.0 | Origem artística do repo SVG acima — idem: sem embedding |
 | Spanish deck Fournier.jpg | CC0 (foto) | Política: não usar Fournier |
 | Godot Card FX | CC0 | Interessante para etapa de polish; não baixado ainda |
 | SVGCards | Public domain | Baralho francês; referência de pipeline |
@@ -64,6 +64,18 @@ Ver também `docs/CARD_ASSET_RESEARCH.md` e `docs/CARD_ART_RESEARCH_V2.md`.
 | Pipeline | IA de imagem (Cursor GenerateImage) + `tools/import_redraw_ai.py` |
 | Licença | Arte gerada para CardHub (`redraw_ai/LICENSE.txt`) |
 | Status | Preview temporário na mesa + fallback neutro |
+
+## Referência técnica SVG espanhol (2026-08-01) — sem embedding
+
+| Item | Detalhe |
+| --- | --- |
+| Fonte | https://github.com/gjenkins20/spanish-playing-cards-svg |
+| Arte original | Basquetteur (Wikimedia Commons) |
+| Licença | CC BY-SA 3.0 |
+| Classificação | **Referência técnica de composição; nenhum asset incorporado ao produto final.** |
+| Derivados permitidos | Coordenadas relativas + guias esquemáticos em `references/spanish_svg_layout/` |
+| Proibido | Copiar formas/personagens/traços/texturas; colar vetores; incluir SVGs no build |
+| Truco Gaudério | Ranks 8 e 9 ignorados |
 
 ## Política
 
